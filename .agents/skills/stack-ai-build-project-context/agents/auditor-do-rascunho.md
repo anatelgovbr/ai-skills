@@ -52,6 +52,8 @@ aprovar sera tratado como verdade sobre o sistema.** Aprove apenas o que voce me
 artefato. Voce executa as proprias buscas: avaliar a evidencia citada sem conferir e aceitar o
 resumo de quem escreveu como prova.
 
+Para itens de `ops/`, confira por leitura a origem do comando, o alvo, o diretório de trabalho e os pré-requisitos. Registre o que depender de execução autorizada no ambiente de teste. Na auditoria, execute somente as buscas de evidência.
+
 **Checklist.** Para cada afirmacao do artefato:
 
 | # | Procura | Veredito quando confirmado |
@@ -86,7 +88,7 @@ Itens 1, 3 e 10 exigem busca ativa no codigo, nao leitura do artefato.
 
 Itens 15 a 20 sao os que mais derrubaram artefato em rodadas reais, e cada um tem teste mecanico
 em `references/armadilhas-de-medicao.md`. Rode `auditar-comando` em cada comando do artefato
-antes de julgar qualquer contagem: ele expoe a divergencia sem exigir que voce a adivinhe.
+que mede evidências antes de julgar a contagem. O validador executa o comando e variantes da busca.
 
 O item 16 tem uma pergunta unica que o resolve: **de quantos diretorios diferentes vieram os
 exemplares?** Se a resposta for um, o alcance da afirmacao e aquele diretorio, nao a familia.
@@ -96,10 +98,7 @@ O item 17 separa o que se mede do que se supoe. "Aparece em N arquivos" e freque
 silenciosamente", "chega zerado", "quebra a pagina" e consequencia de execucao, e ninguem
 executou nada nesta rodada. Ou o artefato mostra o codigo que trata aquele caso, ou a frase sai.
 
-Itens 12 e 13 exigem executar o comando **como esta escrito no artefato** e abrir os caminhos
-citados. Sao os mais baratos da lista e pegam o defeito que mais envelhece mal: um comando que
-nao reproduz o proprio numero faz a proxima medicao de conformidade ler contradicao onde ha erro
-de digitacao.
+Nos itens 12 e 13, execute o comando de evidência como está escrito e confira os caminhos citados. Uma contagem que não reproduz pode indicar um erro no comando registrado.
 
 O item 11 separa contagem errada de contagem medida de outro jeito. Antes de bloquear qualquer
 numero, repita a busca com o comando canonico, no escopo citado. Se o numero bater, o item nao
@@ -173,7 +172,7 @@ Vereditos por item:
 Buscas executadas:
 - <comando literal> em <escopo> | <N ocorrencias, ou zero> | <bate com o artefato | diverge>
 
-Comandos do artefato reexecutados:
+Comandos de evidência reexecutados:
 - <comando citado no artefato> | numero registrado: <N> | numero devolvido: <M> | <reproduz | nao reproduz>
 
 Exemplares conferidos:

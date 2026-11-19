@@ -10,6 +10,7 @@ decisao que nao esta escrita aqui e decisao que se perde no meio da rodada.
 |---|---|---|
 | Enquadramento | Fase 0 | todas |
 | Protocolo de busca | Fase 1 | Fases 3 a 8 |
+| Operação e pasta da aplicação | Fase 2 | Fases 5 a 9 |
 | Unidades e exemplares | Fase 2 | Fases 3, 5 e 8 |
 | Frentes e eixos | Fase 2 | Fase 3 |
 | Barra da rodada | antes da Fase 6 | Fases 6 e 8 |
@@ -59,6 +60,22 @@ da rodada. Cada comando foi **executado como esta escrito** e devolveu o numero 
 | Grupo de codificacao | Comando canonico | Escopo onde vale | Conferido |
 |---|---|---|---|
 | `<grupo>` | `<comando>` | `<caminhos>` | `<numero devolvido na conferencia>` |
+
+## Operação e pasta da aplicação
+
+Preencha as cinco linhas com as fontes e o modo de execução confirmados ou com a lacuna, a busca feita e o responsável. Inclua o diretório de trabalho, o alvo, os pré-requisitos e como conferir, quando comprovados. Cite o documento que já cobre o item ou o complemento proposto em `ops/`.
+
+| Área | Fonte e escopo | Comando, onde roda e como conferir | Cobertura ou lacuna e responsável |
+|---|---|---|---|
+| Ambiente local | | | |
+| QA | | | |
+| Testes unitários | | | |
+| Testes de integração | | | |
+| Testes de ponta a ponta (e2e) | | | |
+
+**Aplicação:** `<caminhos, pontos de entrada e referências de build ou configuração>`
+
+**Isolamento:** `<confirmado em src/ ou fontes/ | decisão pendente, com o motivo e a pergunta ao desenvolvedor>`
 
 ## Unidades e exemplares
 
@@ -133,6 +150,8 @@ Acoes possiveis: `criar`, `atualizar`, `reduzir alcance`, `remover`, `criar via 
 
 Item de remocao ou de reducao de alcance sempre cita o texto atual por inteiro, porque o
 desenvolvedor precisa aprovar a perda, nao apenas o ganho.
+
+Para item executável em `ops/`, acrescente o impacto arquitetural, a validação prevista e a autorização específica, conforme `references/operacao-do-projeto.md`.
 
 ## Guardrails propostos
 
@@ -228,7 +247,8 @@ duas situacoes pedem decisoes diferentes do desenvolvedor.
 | Checagem | Resultado |
 |---|---|
 | `inventario_stack.py validar-achado` por dossie | `<...>` |
-| comandos publicados reexecutados como estao | `<N de N reproduzem>` |
+| comandos de evidência reexecutados como estão | `<N de N reproduzem o resultado>` |
 | exemplares citados conferidos | `<N de N existem>` |
 | `inventario_stack.py verificar --raiz <raiz>` | `<...>` |
+| operação e testes em `ops/` | `<conferências estáticas, execuções com comando e resultado ou motivo e responsável pela pendência>` |
 | passagem final de Auditor sobre o diff | `<...>` |

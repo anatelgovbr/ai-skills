@@ -42,6 +42,8 @@ PROTEGIDOS = (
 # Arquivo do destino que recebe acrescimo linha a linha.
 MESCLA_LINHAS = ".gitignore"
 CABECALHO_GITIGNORE = "# Stack de IA"
+LINHA_ENV = ".env*"
+DOCUMENTOS_OPS = ("ops/README.md", "ops/roteiro.md")
 # Linha que so entra quando o destino ainda nao tem `specs/`. A stack e spec
 # first e trata a spec como descartavel, entao o destino novo nasce ignorando a
 # pasta. Destino que ja tem `specs/` fica como esta: se ja ignorava, continua
@@ -188,6 +190,86 @@ def carregar_estrutura() -> dict:
     }
 
 
+def estado_entrada_ops(caminho: Path, diretorio: bool) -> tuple[str, str]:
+    try:
+        info = caminho.lstat()
+    except FileNotFoundError:
+        return "ausente", ""
+    except OSError as erro:
+        return "erro", f"falha ao consultar o caminho: {erro.strerror}"
+
+    atributos = getattr(info, "st_file_attributes", 0)
+    if stat.S_ISLNK(info.st_mode) or atributos & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        return "erro", "link, juncao ou ponto de nova analise existente"
+    tipo_valido = stat.S_ISDIR(info.st_mode) if diretorio else stat.S_ISREG(info.st_mode)
+    if not tipo_valido:
+        tipo = "diretorio" if diretorio else "arquivo comum"
+        return "erro", f"existe e nao e {tipo}"
+    return "proprio-do-destino", "conteudo do destino preservado"
+
+
+def gravar_documento_ops(caminho: Path, conteudo: bytes) -> None:
+    criado = None
+    try:
+        with caminho.open("xb") as arquivo:
+            criado = os.fstat(arquivo.fileno())
+            arquivo.write(conteudo)
+    except OSError as falha:
+        if criado is not None and estado_entrada_ops(caminho.parent, diretorio=True)[0] == "proprio-do-destino":
+            try:
+                if os.path.samestat(criado, caminho.lstat()):
+                    caminho.unlink()
+            except FileNotFoundError:
+                pass
+            except OSError as limpeza:
+                detalhe = f"{falha.strerror}. Falha ao remover o arquivo incompleto: {limpeza.strerror}"
+                raise OSError(limpeza.errno, detalhe) from falha
+        raise
+
+
+def acoes_ops(destino: Path, carga: dict[str, Path], comando: str) -> list[dict]:
+    documentos = [rel for rel in DOCUMENTOS_OPS if rel in carga]
+    if not documentos:
+        return []
+
+    pasta = destino / "ops"
+    estado, detalhe = estado_entrada_ops(pasta, diretorio=True)
+    if estado == "erro":
+        return [{"caminho": "ops", "tipo": "diretorio", "acao": estado, "detalhe": detalhe}]
+
+    itens = []
+    for rel in documentos:
+        caminho = destino / rel
+        estado, detalhe = estado_entrada_ops(caminho, diretorio=False)
+        if estado == "ausente" and comando != "verificar":
+            estado = "criado"
+            if comando == "instalar":
+                try:
+                    conteudo = carga[rel].read_bytes()
+                    pasta.mkdir(exist_ok=True)
+                    estado_pasta, detalhe_pasta = estado_entrada_ops(pasta, diretorio=True)
+                    if estado_pasta != "proprio-do-destino":
+                        estado, detalhe = "erro", detalhe_pasta or "diretorio deixou de existir"
+                    else:
+                        gravar_documento_ops(caminho, conteudo)
+                except FileExistsError:
+                    estado, detalhe = estado_entrada_ops(pasta, diretorio=True)
+                    if estado == "proprio-do-destino":
+                        estado, detalhe = estado_entrada_ops(caminho, diretorio=False)
+                except OSError as erro:
+                    estado, detalhe = "erro", f"falha ao criar o arquivo: {erro.strerror}"
+        itens.append({"caminho": rel, "tipo": "arquivo", "acao": estado, "detalhe": detalhe})
+    return itens
+
+
+def gitignore_bloqueado(p: Path) -> bool:
+    return os.path.lexists(p) and (p.is_symlink() or not p.is_file())
+
+
+def ler_gitignore(p: Path) -> str:
+    return p.read_bytes().decode("utf-8", errors="surrogateescape")
+
+
 def mesclar_linhas(atual: str, carga: str, tem_specs: bool = False) -> tuple[str, list[str]]:
     """Acrescenta ao final as linhas da carga que faltam. Idempotente.
 
@@ -195,10 +277,18 @@ def mesclar_linhas(atual: str, carga: str, tem_specs: bool = False) -> tuple[str
     pasta decide sozinho se a versiona: se ela ja estava no `.gitignore`,
     continua; se nao estava, a stack nao coloca.
     """
-    presentes = {l.strip() for l in atual.splitlines() if l.strip()}
+    linhas = atual.removeprefix("\ufeff").split("\n")
+    presentes = {l.strip() for l in linhas if l.strip()}
     faltando = []
     for linha in carga.splitlines():
         if tem_specs and linha.strip() == LINHA_CONDICIONAL_SPECS:
+            continue
+        if linha == LINHA_ENV:
+            # Uma negacao posterior pode reintroduzir um .env no mesmo arquivo.
+            regras = (l.removesuffix("\r").rstrip(" ") for l in reversed(linhas))
+            ultima = next((l for l in regras if l == LINHA_ENV or l.startswith("!")), None)
+            if ultima != LINHA_ENV:
+                faltando.append(linha)
             continue
         if linha.strip() and linha.strip() not in presentes and linha.strip() not in {f.strip() for f in faltando}:
             faltando.append(linha)
@@ -211,7 +301,8 @@ def mesclar_linhas(atual: str, carga: str, tem_specs: bool = False) -> tuple[str
     if CABECALHO_GITIGNORE not in presentes:
         bloco.append(CABECALHO_GITIGNORE)
     bloco.extend(faltando)
-    return atual + "\n".join(bloco) + "\n", faltando
+    separador = "\r\n" if "\r\n" in atual else "\n"
+    return atual + separador.join(bloco) + separador, faltando
 
 
 def mesclar_json(atual: str, carga: str) -> tuple[str | None, list[str], str]:
@@ -284,23 +375,29 @@ def instalar(destino: Path, sobrescrever: bool, aplicar: bool) -> list[dict]:
             registrar(rel, "diretorio", "criado")
 
     for rel, fonte in carga.items():
+        if rel in DOCUMENTOS_OPS:
+            continue
+
         p = destino / rel
         existe = p.exists()
         rendido = texto_da_carga(rel, fonte, marketplace)
 
         if rel == MESCLA_LINHAS:
+            if gitignore_bloqueado(p):
+                registrar(rel, "arquivo", "erro", "precisa ser um arquivo comum, sem symlink")
+                continue
             if not existe:
                 if aplicar:
                     p.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(fonte, p)
                 registrar(rel, "arquivo", "criado")
                 continue
-            conteudo, faltando = mesclar_linhas(p.read_text(encoding="utf-8"), fonte.read_text(encoding="utf-8"), (destino / "specs").is_dir())
+            conteudo, faltando = mesclar_linhas(ler_gitignore(p), fonte.read_text(encoding="utf-8"), (destino / "specs").is_dir())
             if not faltando:
                 registrar(rel, "arquivo", "ignorado-igual", "todas as linhas ja presentes")
             else:
                 if aplicar:
-                    p.write_text(conteudo, encoding="utf-8")
+                    p.write_bytes(conteudo.encode("utf-8", errors="surrogateescape"))
                 registrar(rel, "arquivo", "mesclado", f"{len(faltando)} linha(s) acrescentada(s)")
             continue
 
@@ -342,6 +439,8 @@ def instalar(destino: Path, sobrescrever: bool, aplicar: bool) -> list[dict]:
             if aplicar:
                 escrever_da_carga(p, fonte, rendido)
             registrar(rel, "arquivo", "substituido" if existe else "criado")
+
+    acoes.extend(acoes_ops(destino, carga, "instalar" if aplicar else "simular"))
 
     for link in estrutura["symlinks"]:
         rel, alvo = link["caminho"], link["alvo"]
@@ -395,7 +494,12 @@ def verificar(destino: Path) -> list[dict]:
         registrar(rel, "diretorio", "igual" if (destino / rel).is_dir() else "ausente")
 
     for rel, fonte in carga.items():
+        if rel in DOCUMENTOS_OPS:
+            continue
         p = destino / rel
+        if rel == MESCLA_LINHAS and gitignore_bloqueado(p):
+            registrar(rel, "arquivo", "erro", "precisa ser um arquivo comum, sem symlink")
+            continue
         rendido = texto_da_carga(rel, fonte, marketplace)
         if not p.exists():
             registrar(rel, "arquivo", "ausente")
@@ -403,8 +507,8 @@ def verificar(destino: Path) -> list[dict]:
         if rel in PROTEGIDOS:
             registrar(rel, "arquivo", "proprio-do-destino")
         elif rel == MESCLA_LINHAS:
-            _, faltando = mesclar_linhas(p.read_text(encoding="utf-8"), fonte.read_text(encoding="utf-8"), (destino / "specs").is_dir())
-            registrar(rel, "arquivo", "igual" if not faltando else "divergente", f"{len(faltando)} linha(s) da carga faltando" if faltando else "")
+            _, faltando = mesclar_linhas(ler_gitignore(p), fonte.read_text(encoding="utf-8"), (destino / "specs").is_dir())
+            registrar(rel, "arquivo", "igual" if not faltando else "divergente", f"{len(faltando)} linha(s) a acrescentar" if faltando else "")
         elif rel in MESCLA_JSON:
             carga_texto = rendido if rendido is not None else fonte.read_text(encoding="utf-8")
             _, chaves, erro = mesclar_json(p.read_text(encoding="utf-8"), carga_texto)
@@ -416,6 +520,8 @@ def verificar(destino: Path) -> list[dict]:
             registrar(rel, "arquivo", "igual")
         else:
             registrar(rel, "arquivo", "divergente")
+
+    itens.extend(acoes_ops(destino, carga, "verificar"))
 
     for link in estrutura["symlinks"]:
         rel, alvo = link["caminho"], link["alvo"]

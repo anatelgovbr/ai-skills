@@ -155,11 +155,24 @@ def ler_texto(caminho: Path) -> str:
     return dados.decode("utf-8", errors="replace")
 
 
+def nome_de_ambiente(nome: str) -> bool:
+    return nome.lower().startswith(".env")
+
+
+def artefatos_da_stack(pasta: Path, padrao: str) -> list[Path]:
+    return sorted(
+        arquivo for arquivo in pasta.rglob(padrao)
+        if not any(nome_de_ambiente(parte) for parte in arquivo.relative_to(pasta).parts)
+    )
+
+
 def caminhar(raiz: Path):
     for pasta, subdirs, arquivos in os.walk(raiz):
-        subdirs[:] = [d for d in subdirs if d not in DIRS_IGNORADOS and d != ".git"]
+        # Arquivos de ambiente podem conter segredos e ficam fora da amostra.
+        subdirs[:] = [d for d in subdirs if d not in DIRS_IGNORADOS and not nome_de_ambiente(d)]
         for arquivo in arquivos:
-            yield Path(pasta) / arquivo
+            if not nome_de_ambiente(arquivo):
+                yield Path(pasta) / arquivo
 
 
 def estimar_tokens(texto: str) -> int:
@@ -208,7 +221,7 @@ def coletar_stack(raiz: Path) -> dict:
 
     refs = []
     if dir_refs.is_dir():
-        for arquivo in sorted(dir_refs.rglob("*.md")):
+        for arquivo in artefatos_da_stack(dir_refs, "*.md"):
             texto = ler_texto(arquivo)
             titulo = next((l.lstrip("# ").strip() for l in texto.splitlines() if l.startswith("#")), "")
             refs.append({
@@ -221,7 +234,7 @@ def coletar_stack(raiz: Path) -> dict:
     skills = []
     if dir_skills.is_dir():
         # rglob cobre suites, em que um diretorio agrupa varias sub-skills.
-        for skill_md in sorted(dir_skills.rglob("SKILL.md")):
+        for skill_md in artefatos_da_stack(dir_skills, "SKILL.md"):
             texto_skill = ler_texto(skill_md)
             campos = frontmatter(texto_skill)
             descricao = extrair_descricao(texto_skill)
@@ -573,14 +586,14 @@ def verificar(raiz: Path) -> dict:
 
     dir_skills = raiz / ".agents" / "skills"
     if dir_skills.is_dir():
-        for topo in sorted(p for p in dir_skills.iterdir() if p.is_dir()):
+        for topo in sorted(p for p in dir_skills.iterdir() if not nome_de_ambiente(p.name) and p.is_dir()):
             # Diretorio de topo pode ser uma skill, uma suite de sub-skills ou uma
             # pasta auxiliar. Sem SKILL.md em nenhum nivel, avisa em vez de errar.
-            if not any(topo.rglob("SKILL.md")):
+            if not artefatos_da_stack(topo, "SKILL.md"):
                 avisos.append(
                     f"{topo.relative_to(raiz).as_posix()}: diretorio sem SKILL.md em nenhum nivel"
                 )
-        for skill_md in sorted(dir_skills.rglob("SKILL.md")):
+        for skill_md in artefatos_da_stack(dir_skills, "SKILL.md"):
             skill_dir = skill_md.parent
             campos = frontmatter(ler_texto(skill_md))
             if not campos:
@@ -598,7 +611,7 @@ def verificar(raiz: Path) -> dict:
 
     fontes = [raiz / p for p in NOMES_AGENTS]
     if (raiz / ".agents").is_dir():
-        fontes += sorted((raiz / ".agents").rglob("*.md"))
+        fontes += artefatos_da_stack(raiz / ".agents", "*.md")
     referenciados = set()
     for arquivo in fontes:
         if not arquivo.is_file():

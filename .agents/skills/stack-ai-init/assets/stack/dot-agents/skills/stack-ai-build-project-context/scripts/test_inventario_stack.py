@@ -127,6 +127,28 @@ class TesteCenso(Base):
         self.assertNotIn(".git", nomes)
         self.assertEqual(dados["arquivos_examinados"], 1)
 
+    def test_nao_abre_configuracoes_locais_de_ambiente(self):
+        # Arrange
+        manifesto = escrever(self.raiz / "fontes" / "pyproject.toml", "[tool]\n")
+        escrever(self.raiz / ".env", "MARCADOR=local\n")
+        escrever(self.raiz / "ops" / "qa" / ".env.local", "MARCADOR=local\n")
+        escrever(self.raiz / "ops" / ".env.d" / "pyproject.toml", "[tool]\n")
+        abrir = Path.open
+        caminhos_abertos = []
+
+        def registrar_abertura(caminho, *args, **kwargs):
+            caminhos_abertos.append(caminho)
+            return abrir(caminho, *args, **kwargs)
+
+        # Act
+        with mock.patch.object(Path, "open", registrar_abertura):
+            dados = inv.coletar_censo(self.raiz, 10)
+
+        # Assert
+        self.assertEqual(caminhos_abertos, [manifesto])
+        self.assertEqual(dados["manifestos"], ["fontes/pyproject.toml"])
+        self.assertEqual(dados["arquivos_examinados"], 1)
+
     def test_detecta_manifestos_e_qualidade_e_ci(self):
         escrever(self.raiz / "pyproject.toml", "[tool]\n")
         escrever(self.raiz / "servico" / "go.mod", "module x\n")
@@ -372,6 +394,21 @@ class TesteCodificacao(Base):
 
 
 class TesteVerificar(Base):
+    def test_ignora_documentos_dentro_de_pastas_de_ambiente(self):
+        # Arrange
+        self.stack_minima()
+        escrever(self.raiz / ".agents" / "references" / ".env.d" / "config.md",
+                 "Ver `.agents/references/inexistente.md`.\n")
+        escrever(self.raiz / ".agents" / "skills" / ".env.local" / "SKILL.md", "# Local\n")
+
+        # Act
+        dados = inv.verificar(self.raiz)
+
+        # Assert
+        self.assertEqual(dados["erros"], [])
+        self.assertEqual(dados["avisos"], [])
+        self.assertEqual(dados["estado"], "minima_presente")
+
     def test_stack_limpa_sem_problemas(self):
         self.stack_minima()
         self.skill("exemplo")

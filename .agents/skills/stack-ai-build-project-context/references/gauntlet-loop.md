@@ -32,8 +32,7 @@ terminarem sem entrega. O rigor acompanha o custo do erro.
 | Secoes de inventario | conferencia contra a saida do censo | sao deterministicas |
 | Ponteiro e linha de roteamento | verificacao mecanica pelo `verificar` | ou o arquivo existe, ou nao |
 
-Conferencia dirigida nao exige contexto novo nem subagente: e uma passagem explicita contra o
-codigo, feita depois de escrever, com os comandos do artefato executados como estao.
+Na conferência dirigida, compare o texto com o código e reexecute os comandos de evidência como estão escritos. Para itens de `ops/`, aplique a conferência estática e as condições de execução de `operacao-do-projeto.md`. A conferência dirigida pode ocorrer no contexto atual.
 
 ## Papeis
 
@@ -120,8 +119,7 @@ Para cada afirmacao do artefato:
 | 13 | Exemplar citado que nao existe no caminho indicado | CORRIGIR |
 | 14 | Padrao descrito sem finalidade: diz o que existe e nao para que serve | CORRIGIR |
 
-Itens 1, 3 e 10 pedem busca ativa no codigo. Itens 12 e 13 pedem executar o comando e abrir o
-caminho: sao baratos e pegam o defeito que mais envelhece mal.
+Itens 1, 3 e 10 pedem busca ativa no código. Nos itens 12 e 13, reexecute o comando de evidência e confirme o caminho. Para comando operacional, confira o que a fonte declara e registre separadamente a execução autorizada, se houver.
 
 O item 11 separa contagem errada de contagem medida de outro jeito. Antes de bloquear numero,
 repita a busca com o comando canonico. Se nao conseguir reproduzir com ele, devolva

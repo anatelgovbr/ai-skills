@@ -1,22 +1,14 @@
 ---
 name: stack-ai-build-project-context
 description: >
-  Enriquece com conhecimento do sistema uma stack de IA ja instalada, a partir da estrutura
-  minima que a stack-ai-init deixa no repositorio. Investiga a codebase para descobrir como
-  aquele sistema funciona e como normalmente se desenvolve nele, e transforma o que encontra em
-  base operacional para agentes: inventario e regras em AGENTS.md, skills de fluxo, references
-  de detalhe e guardrails de coerencia, todos derivados de evidencia do proprio codigo.
-
-  Use quando o pedido envolver enriquecer, atualizar ou rodar de novo a
-  stack de IA, o AGENTS.md, as references, os guardrails ou as skills de um repositorio;
-  descobrir a arquitetura real, o padrao de construcao de pagina, de acesso a dados, de
-  autenticacao, de permissao, de validacao ou de integracao de um sistema; registrar como se
-  implementa uma funcionalidade de forma coerente com o que ja existe; avaliar se algo merece
-  skill, reference ou guardrail; conferir a stack escrita contra o codigo atual; onboarding de
-  agente em codebase desconhecida.
-
-  Nao usar para implementar funcionalidade, revisar codigo, documentar dicionario de dados ou
-  escrever documentacao voltada a pessoas.
+  Enriquece uma stack de IA instalada com evidência do repositório. Use para registrar ou revisar
+  contexto no AGENTS.md, skills de fluxo, referências e guardrails. Investiga a arquitetura e as
+  convenções de implementação, incluindo unidades do sistema, acesso a dados, autenticação,
+  autorização, validação e integrações. Na rodada de enriquecimento, identifica a pasta da
+  aplicação e complementa em ops/ as lacunas de execução e testes. Acione também para escolher
+  onde registrar uma convenção, conferir a stack contra o código atual ou preparar agentes para
+  uma codebase desconhecida. Implementação de funcionalidades, revisão de código, dicionário de
+  dados e documentação para usuários ficam fora do escopo.
 ---
 
 # stack-ai-build-project-context
@@ -24,7 +16,7 @@ description: >
 Descubra como este sistema e construido e como se desenvolve nele, e deixe isso escrito de
 forma que outro agente consiga implementar sem redescobrir. O produto da rodada nao e
 documentacao descritiva: e base operacional, distribuida entre `AGENTS.md`, skills,
-`.agents/references/` e guardrails.
+`.agents/references/`, guardrails e instruções operacionais em `ops/`.
 
 ## O alvo real
 
@@ -45,6 +37,7 @@ como estas:
 - Como as integracoes externas sao usadas deste lado?
 - Quais arquivos costumam participar de uma funcionalidade?
 - Quais padroes devem ser preservados ao criar codigo novo, e qual desvio merece alerta?
+- Onde fica o código da aplicação e como preparar e executar o ambiente local, a validação em QA e as suítes de testes que o projeto oferece?
 
 Cada uma dessas perguntas sem resposta escrita e uma lacuna a declarar no relatorio, nao um
 silencio.
@@ -83,9 +76,7 @@ verificacao, reference de padrao, guardrail, checklist), como uma skill de verif
 organiza, que forma uma tabela de guardrails costuma ter. Conteudo, regra, nome de
 mecanismo e convencao nao atravessam: o que entra no destino sai da evidencia do destino.
 
-Esta skill tambem nao altera o sistema investigado. Ela le a codebase e escreve apenas em
-`AGENTS.md`, `.agents/references/` e `.agents/skills/`, mais as quatro secoes de projeto da ponte de seguranca `.agents/security/mapa-cwe-guia.md`, conforme `references/contrato-da-stack.md`. Encontrar codigo que viola um padrao
-descoberto e um achado a relatar, nunca autorizacao para corrigir o codigo.
+A rodada preserva o código e a estrutura da aplicação. Escreva nos destinos definidos em `references/contrato-da-stack.md`, incluindo documentação operacional em `ops/`. Para criar script ou configuração executável em `ops/`, siga o ramo de autorização específica de `references/operacao-do-projeto.md`. Encontrar código que viola um padrão é um achado a relatar.
 
 ## Fontes de regra
 
@@ -95,6 +86,7 @@ Carregue sob demanda, conforme a fase:
 |---|---|---|
 | `references/contrato-da-stack.md` | O que e a stack minima, o que cada destino aceita, secoes do esqueleto, indices e idempotencia | Fases 0, 1 e 8 |
 | `references/protocolo-investigacao.md` | Eixos obrigatorios, unidades do sistema, amostra representativa, classificacao de padrao e barra de evidencia | Fases 1 a 4 |
+| `references/operacao-do-projeto.md` | Diagnóstico de execução e testes, localização da aplicação, admissão, autorização e verificação dos itens de `ops/` | Fase 2 e retomada nas Fases 5 a 9 |
 | `references/protocolo-subagentes.md` | Quando dividir, retorno do ROI, registro no runtime e resolucao de divergencia | Fases 2 e 3 |
 | `references/criterios-de-classificacao.md` | Testes de admissao de `AGENTS.md`, skill, reference, guardrail e automacao | Fase 5 |
 | `references/gauntlet-loop.md` | Papeis, verificacao proporcional, vereditos e rodadas | Fase 6 |
@@ -122,6 +114,8 @@ Use o caminho absoluto da propria skill: o diretorio de trabalho e o repositorio
 que pode ter um `scripts/` proprio sem relacao com este. `--json` devolve a saida estruturada
 quando for mais util que o relatorio legivel.
 
+Se a instalação do Python 3 responder por `python` em vez de `python3`, use esse comando em toda a rodada.
+
 O script reporta quais pecas da stack existem, o que ja esta escrito nelas e o **orcamento de
 contexto permanente**. Leia `references/contrato-da-stack.md` para interpretar o resultado e
 decidir entre prosseguir, pedir autorizacao para criar o esqueleto faltante ou parar.
@@ -136,12 +130,12 @@ coisa. Ausencia descoberta no fim custa a rodada inteira:
 | Ferramenta | Como confirmar | O que se perde sem ela |
 |---|---|---|
 | raiz do repositorio | `git rev-parse --show-toplevel` | tudo: caminho relativo errado invalida qualquer evidencia |
-| `python3` | `python3 --version` | censo, perfil de codificacao e verificador. Pare e resolva |
+| Python 3 | `python3 --version` ou `python --version` | censo, perfil de codificacao e verificador. Pare e resolva |
 | `rg`, com `grep` como reserva | `rg --version` | contagem confiavel fora de ASCII |
 | `file` e `iconv` | `which file iconv` | desempate byte a byte quando o perfil de codificacao nao decidir |
 | subagentes | mecanismo do proprio runtime | paralelismo e independencia do Auditor |
 | `skill-creator` | localize o `SKILL.md` dela; nao presuma | a fase de skill inteira |
-| `configuracao-de-testes-unitarios` | localize o `SKILL.md` dela; não presuma | o plano de testes unitários do relatório |
+| `configuracao-de-testes-unitarios` | localize o `SKILL.md` dela | apoio ao diagnóstico de testes unitários e ao plano do relatório |
 
 Procure a `skill-creator` antes de declara la ausente: ela costuma estar em `.claude/skills/`,
 em `.agents/skills/`, no diretorio de skills do usuario ou instalada como plugin. Diretorio
@@ -155,13 +149,8 @@ rodada pode nao conhecer a arquitetura do sistema, e frequentemente e esse o cas
 justamente o que a rodada vai descobrir. Pergunte apenas o que o codigo nao responde, e nunca
 pergunte para comecar.
 
-1. **Escopo de escrita.** Default: os tres destinos da stack, `AGENTS.md`,
-   `.agents/references/` e `.agents/skills/`, mais as quatro secoes de projeto da ponte `.agents/security/mapa-cwe-guia.md` quando ela existir, e nada alem. Escrever fora disso e o unico caso
-   que sempre exige autorizacao explicita.
-2. **Nao objetivos.** Default: o que nao esta no codigo e nao muda o que o agente escreve,
-   ou seja, fluxo de branches e promocao entre ambientes, procedimento de deploy, agendamento
-   e ambiente de execucao. Continua dentro o que esta versionado: script de migracao, arquivo
-   de integracao continua, gancho de versionamento, script de release.
+1. **Escopo de escrita.** Por padrão, `AGENTS.md`, `.agents/references/`, `.agents/skills/`, as quatro seções de projeto da ponte `.agents/security/mapa-cwe-guia.md` quando ela existir e a documentação operacional em `ops/`, dentro dos limites do destino. Script ou configuração executável em `ops/` depende de autorização específica na Fase 7. Registre outros pedidos de escrita fora do escopo para decisão do desenvolvedor.
+2. **Nao objetivos.** Fluxo de branches, promoção, deploy, agendamento e operação de sistemas externos ficam fora da rodada. Os arquivos versionados que comprovam como o projeto executa e testa são evidência do diagnóstico, inclusive os de integração contínua.
 3. **Sistemas externos no alcance.** Default: derive do censo, sem perguntar. Componente
    instanciado por nome, include que aponta para fora da arvore versionada e driver de dados
    sao a lista, e o censo ja os devolve. Declare a lista no registro da rodada e siga: o que
@@ -178,8 +167,7 @@ Toda decisao tomada por default **e declarada** no registro da rodada e repetida
 como premissa e nao como fato. Premissa declarada o desenvolvedor corrige na rodada seguinte;
 premissa silenciosa vira regra errada sem dono.
 
-So duas coisas travam a rodada antes de comecar: stack ausente no destino, que exige decisao de
-instalar, e pedido de escrita fora do escopo de escrita padrao. O resto se resolve com default declarado.
+A stack ausente exige decisão de instalar antes de começar. Decisões sobre escrita fora do escopo padrão ficam pendentes enquanto a rodada avança na leitura e nos itens independentes.
 
 **Abra o registro da rodada.** Copie `assets/template-registro-da-rodada.md` para a area de
 trabalho da sessao, fora do repositorio de destino, e preencha o enquadramento agora. O
@@ -270,6 +258,8 @@ forte, desde que confirmado contra o codigo.
 
 O censo diz do que o repositorio e feito. Esta fase decide **o que investigar**, e ela e a
 que determina se a rodada produz base operacional ou uma lista de curiosidades.
+
+**Diagnostique a operação e localize a aplicação.** Siga `references/operacao-do-projeto.md` em leitura. Preencha no registro as cinco linhas de execução e testes e a avaliação da pasta da aplicação. Faça esse diagnóstico além das frentes de código abaixo, que continuam sujeitas ao gate de amostra.
 
 **Identifique as unidades que o sistema produz repetidamente.** Pagina, tela, endpoint,
 formulario, relatorio, procedure, job, componente, modulo: o que quer que seja a coisa que
@@ -412,10 +402,7 @@ lado. O resultado da medicao de conformidade entra aqui pelo mesmo caminho.
 
 ### Fase 5. Classificacao
 
-Para cada padrao consolidado, decida o destino pelos testes de
-`references/criterios-de-classificacao.md`. O primeiro teste e sempre o mesmo, e vale para os
-quatro destinos de escrita: **isto muda o que alguem escreve na proxima implementacao?**
-Conhecimento que nao muda nada nao paga o proprio custo em nenhum lugar.
+Para cada padrão consolidado de implementação, decida o destino pelos testes de `references/criterios-de-classificacao.md`. Para o diagnóstico da Fase 2, use o critério de `references/operacao-do-projeto.md`: o item resolve uma lacuna comprovada de execução ou de teste?
 
 | Destino | Recebe |
 |---|---|
@@ -423,6 +410,7 @@ Conhecimento que nao muda nada nao paga o proprio custo em nenhum lugar.
 | Skill | fluxo de implementacao ou de verificacao recorrente: quando usar, como reconhecer, como aplicar |
 | `.agents/references/` | detalhe consultivo: arquitetura, estrutura das unidades, persistencia, autenticacao, integracoes, convencoes de modulo, exemplares representativos |
 | Guardrail | convencao violavel por implementacao nova, escrito como alerta com o padrao e a contagem |
+| `ops/` | instruções que faltam para preparar, executar ou verificar o ambiente ou os testes. Script ou configuração executável segue o ramo de autorização específica |
 | Automacao | recomendacao de hook, subagente ou comando ao desenvolvedor, sem instalar nada |
 | Descarte | o que nao muda decisao nenhuma: motivo no relatorio e linha na secao `## Descartado` da reference de evidencias, para a proxima rodada nao reinvestigar |
 
@@ -447,6 +435,7 @@ completo a tudo foi o que fez rodadas inteiras terminarem sem entrega.
 | Regra em `AGENTS.md`, guardrail | ciclo completo: Auditor em contexto novo, contra o codigo |
 | Proposta de skill | Auditor avalia a proposta consolidada: o processo descrito reproduz o que os exemplares mostram? |
 | Reference descritiva, secoes de contexto e dependencias | conferencia dirigida: os numeros reproduzem com o comando canonico e os exemplares citados existem |
+| Documentação e proposta executável em `ops/` | confira fonte, referências, comando, diretório, alvo, pré-requisitos e verificação prevista, conforme `references/operacao-do-projeto.md` |
 
 O ciclo acontece sobre **rascunho fora do repositorio de destino**. O repositorio so e tocado
 na Fase 8, depois da aprovacao.
@@ -483,7 +472,10 @@ e opcional, e cada um tem uma saida legitima quando nao ha material:
 | Ao menos uma reference sobre a construcao da unidade, com exemplares por caminho completo | declarar que nenhuma unidade repetida foi identificada, e o que foi buscado |
 | Guardrails escritos como alerta, com padrao e contagem | nenhuma convencao violavel encontrada, e o que foi medido |
 | Tabela de cobertura sem linha em branco | cada eixo vazio com um dos tres motivos |
-| Todo comando do plano executado como esta escrito e reproduzindo o numero | nao ha saida: comando que nao reproduz nao entra no plano |
+| Todo comando de evidência executado como está escrito e reproduzindo o resultado | comando de evidência que falha volta para correção. Registre a conferência estática dos comandos operacionais e a validação prevista |
+| Diagnóstico de operação e localização da aplicação completo | cada área tem evidência ou lacuna com responsável e o isolamento tem confirmação ou pergunta pendente |
+
+Detalhe os itens de `ops/` conforme `references/operacao-do-projeto.md`. Para cada proposta executável, inclua no plano o impacto arquitetural conforme as regras do destino e obtenha autorização específica para o item antes de aplicar.
 
 Um plano que nao atende um criterio e nao declara a saida esta incompleto, nao pronto.
 
@@ -517,6 +509,7 @@ O que continua exigindo pergunta, mesmo autorizada a rodada a aplicar:
 | Reduzir o alcance de regra ja escrita | Mesma coisa: parte do que valia deixa de valer |
 | Escolher entre dois padroes concorrentes | A escolha e do dono do repositorio, nao da evidencia. Registre os dois e pergunte |
 | Escrever fora do escopo autorizado | Nao e decisao da rodada |
+| Criar script ou configuração executável em `ops/` | Requer aprovação específica do item, mesmo em modo autônomo |
 
 Nesses casos, escreva o que foi comprovado, deixe o item pendente no relatorio com as duas
 evidencias, e siga. Nao pare a rodada inteira por causa deles.
@@ -527,7 +520,7 @@ existe: a skill nao faz commit e nao apaga historico.
 
 ### Fase 8. Aplicacao
 
-Escreva somente os itens aprovados, na forma de `references/formato-artefatos.md`:
+Escreva somente os itens aprovados, na forma de `references/formato-artefatos.md`. Para `ops/`, siga `references/operacao-do-projeto.md` na escrita e na conferência estática. Execute a validação operacional quando houver autorização e condições seguras. Registre separadamente o que foi conferido por leitura e o que foi executado.
 
 - Skill nova ou evoluida passa **obrigatoriamente** pela `skill-creator`, inclusive na
   descricao de disparo. Entregue a ela a proposta consolidada de
@@ -537,7 +530,7 @@ Escreva somente os itens aprovados, na forma de `references/formato-artefatos.md
   ler o `SKILL.md` dela pelo caminho. Sem isso a descricao passa a ser paga em toda tarefa do
   repositorio, e uma skill de etapa nao tem por que custar isso.
 - Toda reference termina com secao de evidencias, com caminhos, comando, alcance e a coluna de
-  confianca. Todo comando escrito e executado como esta antes de ser publicado, e passa por
+  confianca. Todo comando de evidência é executado como está antes de ser publicado e passa por
   `auditar-comando`. Publicar comando que reproduz o numero mas mede outra coisa entrega a
   proxima rodada um artefato que parece verificado e nao esta.
 - **Marque o que nao foi medido.** Afirmacao medida nao recebe marca; o que a leitura integral
@@ -569,7 +562,7 @@ Escreva somente os itens aprovados, na forma de `references/formato-artefatos.md
   execucao do registro, e e ela que permite retomar a Fase 8 pela metade em sessao nova.
 - **Ponte de seguranca.** Quando `.agents/security/mapa-cwe-guia.md` existir no destino, preencha as quatro secoes de projeto com o que a investigacao mediu, e so elas: `Traducao` e `Saidas opcionais` chegam da stack e nao sao alteradas. Cada entrada se apoia em evidencia do codigo, arquivo e linha ou saida do comando. Sem sinal ou auditor real, a secao mantem o texto padrao que veio da stack. Forma de cada secao em `references/formato-artefatos.md`.
   - `Sinais do projeto`: tabela com as colunas `Sinal no escopo`, `Play` e `Onde esta hoje`, um sinal por tipo de artefato que a investigacao encontrou (pagina ou unidade equivalente, API ou endpoint, dependencia versionada, infraestrutura como codigo, codigo que chama modelo de IA, configuracao de agente de IA), com o play correspondente da tabela Plays disponiveis do `SKILL.md` da `owasp-playbook`. Nao invente sinal para artefato que o projeto nao tem.
-  - `Auditores do projeto`: bloco `bash` com comandos que existem no repositorio (script de verificacao, lint, teste) ou comandos `grep` derivados dos guardrails do `AGENTS.md`, cada um executado uma vez antes de entrar e registrado com o que procura. Auditor que nao roda nao entra.
+  - `Auditores do projeto`: bloco `bash` com comandos que existem no repositório ou buscas derivadas dos guardrails do `AGENTS.md`. Registre o que cada comando procura e execute-o uma vez antes de incluir. Comando operacional, como rodar testes ou iniciar um ambiente, só entra se a execução autorizada já tiver sido verificada.
   - `Excecoes`: lista do que nao e achado neste repositorio, com o motivo e a evidencia: area congelada pelo escopo de escrita, biblioteca de terceiros versionada, mecanismo que vem do core ou do framework.
   - `Correcao`: a skill ou o procedimento do projeto que recebe a correcao, por tipo de artefato, apontando o que ja existe na stack do destino.
 
@@ -590,9 +583,7 @@ o detalhe vive nos artefatos escritos.
 A secao de automacao sai com no maximo dois itens por tipo. Ela e recomendacao pura, com
 tipo, gatilho e o achado que a motiva; a configuracao fica com o desenvolvedor.
 
-Antes de fechar o relatório, acione a `configuracao-de-testes-unitarios` com o censo da Fase 1
-como entrada. Ela só lê o repositório e devolve o diagnóstico e o plano de testes unitários, que
-entram no relatório como recomendação pura: a rodada não executa nenhum item do plano.
+Reporte o diagnóstico de operação, o que foi complementado em `ops/`, o que já estava coberto e o que ficou pendente, com responsável. Informe o caminho e o estado do isolamento da aplicação. Quando a `configuracao-de-testes-unitarios` tiver apoiado a Fase 2, inclua o plano sustentado pelo projeto como recomendação. A validação de itens operacionais aprovados segue a Fase 8.
 
 ```text
 Artefatos alterados:
@@ -620,10 +611,10 @@ Nao investigado por decisao:
 Automacao sugerida ao desenvolvedor:
 - <tipo: hook | subagente | comando> | <o que faz> | gatilho: <evento ou pedido> | evidencia: <achado desta rodada> | nao instalada por esta skill
 
-Plano de testes unitários:
-- diagnóstico: <linguagem principal> | <gerenciador de pacotes> | <Docker> | <testes existentes>
-- <item do plano> | onde roda: <serviço do projeto ou máquina> | conferir: <resultado observável>
-- não executado por esta skill
+Operação e testes:
+- <local, QA, unitários, integração ou ponta a ponta> | <já coberto, complementado ou lacuna> | <fonte ou caminho em ops/> | <conferência estática, resultado executado ou pendência com responsável>
+- aplicação: <caminho e evidência> | <isolamento confirmado ou decisão pendente>
+- plano de testes unitários, quando houver: <item recomendado, onde roda e como conferir>
 
 Premissas assumidas por default:
 - <ponto do enquadramento> | assumido: <o que foi assumido> | derivado de: <censo ou contrato da stack>
@@ -632,7 +623,7 @@ Perguntas ao desenvolvedor:
 - <pergunta objetiva>
 
 Validacao:
-- comandos publicados reexecutados como estao: <N de N reproduzem o proprio numero>
+- comandos de evidência reexecutados como estão: <N de N reproduzem o resultado>
 - exemplares citados conferidos: <N de N existem>
 - <check>: <resultado>
 

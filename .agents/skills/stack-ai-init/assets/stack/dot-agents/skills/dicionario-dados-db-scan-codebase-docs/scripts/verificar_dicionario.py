@@ -849,7 +849,8 @@ def casar_termo(bruto, vocabulario):
 def extrair_lacunas(descricao, vocabulario):
     """Retorna [(termo_normalizado, termo_exibido, motivo, reconhecido)] dos marcadores."""
     achados = []
-    for bruto, motivo in RE_MARCADOR_LACUNA.findall(descricao or ""):
+    # Espacos em sequencia viram um so antes do regex, que tem custo cubico em sequencia longa de espacos.
+    for bruto, motivo in RE_MARCADOR_LACUNA.findall(re.sub(r"\s+", " ", descricao or "")):
         normalizado, canonico = casar_termo(bruto, vocabulario)
         achados.append(
             (

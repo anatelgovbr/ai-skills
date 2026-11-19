@@ -12,16 +12,14 @@ repetidas.
 | `.agents/references/` | Conhecimento consultivo, carregado sob demanda | Sim |
 | `.agents/skills/` | Fluxos de implementacao e de verificacao | Sim |
 | `.agents/security/mapa-cwe-guia.md` | Ponte da `owasp-playbook`: traduz o achado do play para o controle local e registra o que o projeto tem de proprio. A skill preenche as quatro secoes de projeto | Nao |
+| `ops/` | Instruções de execução e testes do projeto. O material genérico da instalação é opcional para a rodada | Não |
 | Ponteiro de compatibilidade (`CLAUDE.md`, `.github/copilot-instructions.md` ou equivalente) | Faz a ferramenta local encontrar o `AGENTS.md` | Nao |
 | Indice de skills ou registro de auditoria | Lista as skills instaladas, origem e composicao | Nao |
 | `docs/architecture/` | Documentação de arquitetura do destino, com as ADRs em `docs/architecture/adr/` | Não |
 | `docs/requisitos-ancorados/` | Regras de negócio, requisitos funcionais e requisitos técnicos vigentes do sistema; a stack traz só as regras do formato e os templates, em `padrao/` | Não |
 | Demais pastas da stack (`checklists/`, `memory/` e o restante de `security/`) | Usos especificos do repositorio de destino | Nao |
 
-A skill escreve em `AGENTS.md`, `.agents/references/` e `.agents/skills/`, e preenche as quatro secoes de projeto de `.agents/security/mapa-cwe-guia.md` quando o arquivo existir no destino. Nao escreve nas
-demais pastas nem em `.claude/`. Quando um achado pertencer claramente a outra pasta da stack,
-ou a uma automacao da ferramenta, registre a recomendacao no relatorio final e deixe a decisao
-com o desenvolvedor.
+O escopo padrão de escrita cobre `AGENTS.md`, `.agents/references/`, `.agents/skills/`, as quatro seções de projeto de `.agents/security/mapa-cwe-guia.md` quando existir e a documentação operacional em `ops/`. A criação de script ou configuração executável em `ops/` depende de autorização específica, conforme `operacao-do-projeto.md`. Quando um achado pertencer a outra pasta ou à configuração de uma ferramenta, registre a recomendação no relatório.
 
 Guardrail nao e uma quarta pasta: e uma forma de conteudo, alocada conforme
 `criterios-de-classificacao.md` entre `AGENTS.md`, a skill do fluxo e a reference do modulo.
@@ -167,6 +165,10 @@ passam pela `skill-creator`, sem excecao.
 Skill e o destino esperado do conhecimento sobre como se constroi uma unidade do sistema. Uma
 rodada que mapeou a construcao de uma unidade e nao produziu skill precisa dizer por que no
 relatorio.
+
+### `ops/`
+
+Aceita documentação operacional que resolva uma lacuna comprovada no preparo, na execução ou na verificação do ambiente local, de QA ou dos testes. Complete o documento canônico existente em `ops/` ou use `ops/ambientes.md` conforme `operacao-do-projeto.md`. Reutilize fontes canônicas fora da pasta por link. Preserve scripts e configurações existentes. A ausência de `ops/` não torna a stack parcial.
 
 ## Indices e registros
 

@@ -168,6 +168,7 @@ Se você optar por uma ferramenta diferente das listadas acima, confirme antes q
 docs/stack-ai/     # Esta documentação
 docs/architecture/ # Documentação de arquitetura do projeto, com as decisões registradas em adr/
 docs/requisitos-ancorados/padrao/ # Regras e templates dos requisitos do sistema, mantidos em docs/requisitos-ancorados/
+ops/               # README e roteiro para planejar ambientes e testes
 AGENTS.md          # Regras do projeto para agentes de IA (leia antes de contribuir)
 CLAUDE.md          # Ponteiro de compatibilidade para AGENTS.md
 ```
@@ -176,12 +177,15 @@ As pastas que começam com ponto são pastas de configuração. Elas não contê
 
 A pasta `specs/` não vem na instalação: ela é criada na primeira vez que uma fase do SpecKit rodar, e guarda os documentos gerados para cada funcionalidade.
 
+Em `ops/`, a instalação acrescenta [o README](../../ops/README.md) e [o roteiro](../../ops/roteiro.md) somente onde faltarem. A equipe usa o roteiro para planejar ambientes, testes e a separação entre operação e código da aplicação.
+
 **Arquivos e pastas no `.gitignore`**
 
 Alguns itens existem apenas localmente em cada máquina e estão listados no `.gitignore` para não serem versionados. Eles devem permanecer assim:
 
 | Item | Por que não é versionado |
 |---|---|
+| `.env*` | Arquivos como `.env` e `.env.local`, em qualquer pasta. Guardam configuração local e podem conter segredos |
 | `/specs` | Documentos gerados pelo SpecKit para cada funcionalidade; são locais e descartáveis. A linha só entra quando o repositório ainda não tem a pasta `specs/` |
 | `.claude/settings.local.json` | Configuração local do Claude Code, diferente em cada máquina |
 | `.specify/feature.json` | Configuração local do SpecKit, por desenvolvedor |

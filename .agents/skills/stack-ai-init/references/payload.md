@@ -5,7 +5,7 @@ Autoridade sobre: o que a skill distribui, o que fica de fora e por que, como a 
 ## Onde a carga fica
 
 ```text
-assets/stack/          os 661 arquivos, com os nomes com ponto mapeados para dot-
+assets/stack/          os 664 arquivos, com os nomes com ponto mapeados para dot-
 assets/estrutura.json  diretorios vazios e symlinks a recriar na instalacao
 ```
 
@@ -22,9 +22,10 @@ A pasta `docs/architecture/` segue a mesma regra, com uma diferença: as ADRs re
 | Grupo | Arquivos | Conteudo |
 |---|---|---|
 | Raiz | 3 | `AGENTS.md`, `CLAUDE.md`, `.gitignore` |
+| `ops/` | 2 | `README.md` introdutório e `roteiro.md` para planejar ambientes e testes. Cada documento é copiado somente quando falta |
 | `.agents/references/` | 2 | `speckit.md`, a regra de manutenção das fases; `template-revisao-tecnica.md`, o formato do relatorio de revisao tecnica, com estados, severidades, origem temporal e limite de cada celula |
 | `.agents/security/` | 2 | `guia-seguranca.md`, os 19 topicos de risco agnosticos de linguagem; `mapa-cwe-guia.md`, a ponte da `owasp-playbook` |
-| `.agents/skills/` | 610 | 22 skills: os 17 arquivos da `skill-creator`, as 10 fases do SpecKit em `speckit-<fase>/`, os 506 arquivos da `owasp-playbook`, dos quais 505 sao a copia do OWASP Secure Agent Playbook em `upstream/`, e 10 skills de apoio em 77 arquivos: 4 de terceiros (`caveman`, `grill-me`, `grilling` e `writing-for-agents`), a `frontend-design` da Anthropic e 5 mantidas pela Anatel no `ai-skills` (`configuracao-de-testes-unitarios`, `dicionario-dados-db-scan-codebase-docs`, `gauntlet-loop-forge`, `manual-creator-scan-codebase` e `stack-ai-build-project-context`) |
+| `.agents/skills/` | 611 | 22 skills: os 17 arquivos da `skill-creator`, as 10 fases do SpecKit em `speckit-<fase>/`, os 506 arquivos da `owasp-playbook`, dos quais 505 sao a copia do OWASP Secure Agent Playbook em `upstream/`, e 10 skills de apoio em 78 arquivos: 4 de terceiros (`caveman`, `grill-me`, `grilling` e `writing-for-agents`), a `frontend-design` da Anthropic e 5 mantidas pela Anatel no `ai-skills` (`configuracao-de-testes-unitarios`, `dicionario-dados-db-scan-codebase-docs`, `gauntlet-loop-forge`, `manual-creator-scan-codebase` e `stack-ai-build-project-context`) |
 | `.claude/` | 1 | `settings.json`, que registra o marketplace local e liga o plugin `stack-ai` |
 | `.claude-plugin/` | 1 | `marketplace.json`, o plugin local que aponta o Claude Code para `.agents/skills/`; traz `{{MARKETPLACE}}` no lugar do nome |
 | `.github/` | 1 | `copilot-instructions.md` |
@@ -120,9 +121,9 @@ Para atualizar uma delas, substitua a pasta da skill inteira pela versão nova d
 
 ## A documentacao em docs/stack-ai/
 
-Cinco arquivos `.md` que explicam a stack para quem vai usar: o indice, o conceito, o SpecKit, a manutencao e os prompts genericos. E a unica parte da carga escrita para pessoa, e nao para agente.
+Cinco arquivos `.md` que explicam a stack para quem vai usar: o indice, o conceito, o SpecKit, a manutencao e os prompts genericos.
 
-O conteudo e generico e nao cita projeto nenhum. Ele descreve so o que esta nesta carga: os dez diretorios instalados e as 22 skills. Regra de projeto continua no `AGENTS.md`, e a regra que o agente segue ao editar uma fase continua em `.agents/references/speckit.md`, que a documentacao cita em vez de repetir.
+O conteudo e generico e nao cita projeto nenhum. Ele descreve so o que esta nesta carga: os diretórios e as 22 skills. Regra de projeto continua no `AGENTS.md`, e a regra que o agente segue ao editar uma fase continua em `.agents/references/speckit.md`, que a documentacao cita em vez de repetir.
 
 A pasta e namespaced de proposito. O destino quase sempre ja tem `docs/`, e um subdiretorio proprio nunca colide com o que ja esta la.
 
@@ -219,6 +220,8 @@ Estes três chegam so quando faltam no destino, porque o destino escreve conteud
 | `CLAUDE.md` | preservado sempre, mesmo com `--sobrescrever` |
 | `docs/architecture/README.md` | preservado sempre, mesmo com `--sobrescrever`; é onde o destino descreve a organização da própria documentação de arquitetura |
 
+Os documentos em `ops/` também passam a pertencer ao destino. O instalador cria `ops/README.md` e `ops/roteiro.md` individualmente onde faltarem e preserva os caminhos existentes, inclusive com `--sobrescrever`. A verificação usa o tipo e a presença de cada arquivo. Ela reporta colisões sem acessar o alvo de links ou junções.
+
 Outros dois nao sao substituidos, sao somados: `.gitignore` recebe as linhas que faltam e `.vscode/settings.json` e `.claude/settings.json` recebem as chaves que faltam.
 
 O `.gitignore` tem uma excecao, a linha `/specs`, decidida em tres casos:
@@ -244,4 +247,4 @@ O fluxo de qualquer mudanca:
 5. Instalar em um destino descartavel e conferir: `python3 scripts/instalar_stack.py instalar --destino <pasta vazia>`.
 6. Atualizar o inventario deste arquivo quando a contagem mudar.
 
-Para saber se um repositorio ja instalado ficou para tras, o comando e `python3 scripts/instalar_stack.py verificar --destino <raiz>`. Ele compara arquivo a arquivo por sha256 e devolve `igual`, `divergente` ou `ausente`. Arquivo executável na carga que perdeu a permissão de execução no destino também conta como `divergente`.
+Para saber se um repositorio ja instalado ficou para tras, o comando e `python3 scripts/instalar_stack.py verificar --destino <raiz>`. Ele compara os arquivos da stack por sha256 e devolve `igual`, `divergente` ou `ausente`. Arquivo executável na carga que perdeu a permissão de execução no destino também conta como `divergente`. Para os documentos próprios de `ops/`, confira o resultado por caminho, conforme a seção anterior.

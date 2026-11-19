@@ -439,12 +439,10 @@ evidencia:
 
 - fluxo de branches e promocao entre ambientes;
 - procedimento de deploy e publicacao;
-- agendamento de tarefa, servidor, runtime e ambiente de execucao;
+- agendamento e operação de servidores ou sistemas externos;
 - processo de time que o codigo nao registra.
 
-Nada disso esta no codigo, muda sem aviso e nao muda o que o agente escreve. Continua dentro o
-que esta versionado: script de migracao, arquivo de integracao continua, gancho de
-versionamento, script de release, modelo de mudanca.
+Arquivos versionados como scripts de migração e release, configurações de integração contínua e ganchos de versionamento continuam como fontes de evidência. A Fase 2 também faz o diagnóstico de execução e testes descrito em `operacao-do-projeto.md`. O que um arquivo declara sobre um ambiente externo limita-se ao contrato observável deste lado.
 
 ## Sinais de que o achado nao vale a pena
 

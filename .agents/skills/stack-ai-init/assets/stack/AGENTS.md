@@ -25,10 +25,10 @@ O rigor cresce com a complexidade e o risco; guardrails, gates e regras do proje
 **Não presumir. Não esconder dúvida. Expor tradeoffs.**
 
 Antes de qualquer alteração:
-- Declarar as premissas adotadas. Em dúvida, perguntar.
+- Declarar as premissas adotadas. Em dúvida que mude o resultado, perguntar.
 - Se existem várias interpretações, apresentar todas e nomear o ponto que falta; escolher em silêncio não é opção.
 - Se existe caminho mais simples dentro dos padrões documentados, apresentar o caminho e a diferença e aguardar a escolha do desenvolvedor.
-- Se algo não está claro, parar, nomear o que confunde e perguntar.
+- Se algo não está claro, parar, nomear o que confunde e perguntar. Enquanto aguarda a resposta, seguir com o trabalho que não depende dela.
 - Em conflito entre documentos, seguir "Regras de Decisão".
 
 ### 2. Simplicidade primeiro
@@ -81,6 +81,8 @@ Antes da primeira edição, declarar plano com `Impacto Arquitetural` definido e
 Ao verificar:
 - Executar os gates obrigatórios e os critérios de sucesso verificáveis.
 - Repetir correção e verificação até todos passarem.
+- Erro, tempo esgotado, arquivo travado por outro processo, resultado vazio ou ferramenta com falha: diagnosticar e contornar com o acesso disponível (repetir, corrigir a chamada, usar outra ferramenta) antes de declarar impedimento. Bloqueio deliberado fica intocado e entra na resposta: área proibida sem autorização, guardrail, permissão negada pelo desenvolvedor ou pela ferramenta, sandbox, hook e arquivo sem permissão de escrita. O contorno usa o mesmo nível de acesso, sem `sudo` e sem contêiner para ganhar permissão.
+- Exceto o que depende do desenvolvedor, cada verificação deve ter prova de funcionamento!
 - Verificação que depende do desenvolvedor, como smoke manual, entra na resposta como pendente.
 - Informar impedimentos e pendências sem declarar a entrega concluída.
 
@@ -106,6 +108,7 @@ Teste de saída: cada item do checklist aparece na resposta final marcado, com o
 - Agrupar operações independentes (leituras, buscas, comandos shell) em uma única mensagem; executar em sequência somente quando houver dependência entre elas.
 - Executar os testes e verificações documentados pelo projeto para o código alterado.
 - Escrever cada teste novo no padrão AAA (Arrange, Act, Assert): preparar o cenário (Arrange), executar uma única ação sobre a unidade testada (Act) e verificar o resultado esperado (Assert), com os três blocos separados e visíveis no código e o nome do teste descrevendo o comportamento verificado.
+- Ver cada teste novo falhar (red) antes da entrega: com o comportamento testado quebrado de forma temporária, o teste falha pelo motivo certo; com o código entregue, passa (green). Teste que continua green com o defeito é falso positivo: corrigir o teste. A resposta final traz o comando e a saída das execuções red e green.
 - Corrigir falhas introduzidas pela alteração antes de concluir a tarefa.
 - Não entregar código incompleto, morto ou com implementação pendente.
 
@@ -169,3 +172,5 @@ Use termos técnicos quando forem necessários à precisão ou forem a denomina�
 Apresente primeiro a informação mais importante e evite introduções ou resumos que apenas repitam o conteúdo. Use subtítulos, listas e tabelas quando melhorarem a leitura, especialmente em textos longos ou sequências extensas, sem fragmentar artificialmente o texto. Siga a norma-padrão do português brasileiro e não crie flexões incompatíveis com ela.
 
 Preserve literalmente citações diretas e outros conteúdos que precisem permanecer exatos, salvo solicitação expressa de revisão. Apresente URLs como links associados a expressões descritivas quando o formato permitir.
+
+Link relativo em Markdown aponta só para arquivo existente que o Git não ignora: antes de criar o link, confira que `git check-ignore <caminho>` volta vazio. Arquivo ignorado pelo Git ou ainda inexistente é citado como caminho em código, sem link.

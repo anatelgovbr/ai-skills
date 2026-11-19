@@ -2,6 +2,7 @@
 """Testes de instalar_stack.py."""
 
 import contextlib
+import errno
 import io
 import json
 import os
@@ -46,7 +47,7 @@ MARKETPLACE_CARGA = {
 
 MARKETPLACE_RENDERIZADO = dict(MARKETPLACE_CARGA, name=MARKETPLACE)
 
-GITIGNORE_CARGA = "# Claude Code\n.claude/settings.local.json\n\n.specify/feature.json\n/specs\n"
+GITIGNORE_CARGA = "# Claude Code\n.claude/settings.local.json\n\n.specify/feature.json\n.env*\n/specs\n"
 
 
 def escrever(caminho: Path, conteudo: str = "conteudo\n") -> Path:
@@ -70,6 +71,8 @@ class Base(unittest.TestCase):
         escrever(self.carga / "CLAUDE.md", "@AGENTS.md\n")
         escrever(self.carga / "README.md", "# Stack\n")
         escrever(self.carga / "docs" / "architecture" / "README.md", "# Arquitetura\n")
+        escrever(self.carga / "ops" / "README.md", "# Operação do projeto\n")
+        escrever(self.carga / "ops" / "roteiro.md", "# Roteiro de ambientes e testes\n")
         escrever(self.carga / "dot-gitignore", GITIGNORE_CARGA)
         escrever(self.carga / "dot-agents" / "skills" / "README.md", "# Catalogo\n")
         escrever(self.carga / "dot-agents" / "skills" / "skill-creator" / "SKILL.md", "# skill-creator\n")
@@ -222,6 +225,158 @@ class TesteArquivosProtegidos(Base):
         self.assertEqual(self.acao_de(acoes, "AGENTS.md"), "ignorado-igual")
 
 
+class TestePastaOps(Base):
+    def test_instala_so_o_documento_ausente_e_preserva_ops_com_sobrescrever(self):
+        # Arrange
+        pasta = self.destino / "ops"
+        script = escrever(pasta / "iniciar.sh", "# Script do projeto\n")
+        readme = escrever(pasta / "README.md", "# Operação do time\n")
+        gitignore = escrever(pasta / ".gitignore", "local/\n")
+        anteriores = {arquivo: arquivo.read_bytes() for arquivo in (script, readme, gitignore)}
+
+        # Act
+        acoes = self.instalar(sobrescrever=True)
+
+        # Assert
+        self.assertEqual(set(pasta.iterdir()), {*anteriores, pasta / "roteiro.md"})
+        for arquivo, conteudo in anteriores.items():
+            self.assertEqual(arquivo.read_bytes(), conteudo)
+        self.assertEqual(self.acao_de(acoes, "ops/README.md"), "proprio-do-destino")
+        self.assertEqual(self.acao_de(acoes, "ops/roteiro.md"), "criado")
+
+    def test_simula_a_copia_do_readme_ausente_sem_escrever(self):
+        # Arrange
+        roteiro = escrever(self.destino / "ops" / "roteiro.md", "# Roteiro do time\n")
+
+        # Act
+        acoes = inst.instalar(self.destino, False, aplicar=False)
+
+        # Assert
+        self.assertEqual(self.acao_de(acoes, "ops/README.md"), "criado")
+        self.assertEqual(self.acao_de(acoes, "ops/roteiro.md"), "proprio-do-destino")
+        self.assertEqual(list(roteiro.parent.iterdir()), [roteiro])
+
+    def test_verifica_cada_documento_sem_comparar_conteudo_do_destino(self):
+        # Arrange
+        readme = escrever(self.destino / "ops" / "README.md", "# Operação do time\n")
+        roteiro = readme.with_name("roteiro.md")
+
+        # Act
+        with mock.patch.object(inst, "hash_arquivo", wraps=inst.hash_arquivo) as hash_arquivo:
+            acoes = inst.verificar(self.destino)
+
+        # Assert
+        self.assertEqual(self.acao_de(acoes, "ops/README.md"), "proprio-do-destino")
+        self.assertEqual(self.acao_de(acoes, "ops/roteiro.md"), "ausente")
+        self.assertNotIn(mock.call(readme), hash_arquivo.call_args_list)
+        self.assertFalse(roteiro.exists())
+
+    def test_arquivo_chamado_ops_e_preservado_e_reportado_como_erro(self):
+        # Arrange
+        arquivo = escrever(self.destino / "ops", "arquivo do projeto\n")
+        anterior = arquivo.read_bytes()
+
+        # Act
+        acoes = self.instalar(sobrescrever=True)
+
+        # Assert
+        self.assertEqual(arquivo.read_bytes(), anterior)
+        self.assertEqual(self.acao_de(acoes, "ops"), "erro")
+
+    def test_diretorio_no_lugar_do_roteiro_nao_impede_copiar_readme(self):
+        # Arrange
+        arquivo = escrever(self.destino / "ops" / "roteiro.md" / "proprio", "do time\n")
+        anterior = arquivo.read_bytes()
+
+        # Act
+        acoes = self.instalar(sobrescrever=True)
+
+        # Assert
+        self.assertEqual(arquivo.read_bytes(), anterior)
+        self.assertEqual(self.acao_de(acoes, "ops/roteiro.md"), "erro")
+        self.assertEqual(self.acao_de(acoes, "ops/README.md"), "criado")
+
+    def test_ops_como_link_nao_permite_gravar_fora_do_destino(self):
+        # Arrange
+        pasta_externa = self.destino.parent / "externa"
+        arquivo_externo = escrever(pasta_externa / "README.md", "# Externo\n")
+        anterior = arquivo_externo.read_bytes()
+        link = self.destino / "ops"
+        link.symlink_to(pasta_externa, target_is_directory=True)
+
+        # Act
+        acoes = self.instalar(sobrescrever=True)
+
+        # Assert
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(self.acao_de(acoes, "ops"), "erro")
+        self.assertEqual(list(pasta_externa.iterdir()), [arquivo_externo])
+        self.assertEqual(arquivo_externo.read_bytes(), anterior)
+
+    def test_link_quebrado_no_lugar_do_roteiro_e_preservado(self):
+        # Arrange
+        roteiro = self.destino / "ops" / "roteiro.md"
+        roteiro.parent.mkdir()
+        fora = self.destino.parent / "nao-existe.md"
+        roteiro.symlink_to(fora)
+
+        # Act
+        acoes = self.instalar(sobrescrever=True)
+
+        # Assert
+        self.assertEqual(self.acao_de(acoes, "ops/roteiro.md"), "erro")
+        self.assertTrue(roteiro.is_symlink())
+        self.assertFalse(fora.exists())
+
+    def test_falha_na_gravacao_remove_so_arquivo_incompleto(self):
+        # Arrange
+        readme = escrever(self.destino / "ops" / "README.md", "# Operação do time\n")
+        anterior = readme.read_bytes()
+        roteiro = readme.with_name("roteiro.md")
+        abrir = Path.open
+
+        @contextlib.contextmanager
+        def falhar_ao_fechar():
+            with abrir(roteiro, "xb") as arquivo:
+                yield arquivo
+                arquivo.truncate(5)
+            raise OSError(errno.ENOSPC, "sem espaço em disco")
+
+        def abrir_com_falha(caminho, mode="r", *args, **kwargs):
+            if caminho == roteiro and mode == "xb":
+                return falhar_ao_fechar()
+            return abrir(caminho, mode, *args, **kwargs)
+
+        # Act
+        with mock.patch.object(Path, "open", autospec=True, side_effect=abrir_com_falha):
+            acoes = self.instalar(sobrescrever=True)
+
+        # Assert
+        self.assertEqual(self.acao_de(acoes, "ops/roteiro.md"), "erro")
+        self.assertFalse(roteiro.exists())
+        self.assertEqual(readme.read_bytes(), anterior)
+
+    def test_preserva_documento_surgido_entre_consulta_e_copia(self):
+        # Arrange
+        roteiro = self.destino / "ops" / "roteiro.md"
+        conteudo_do_time = b"# Roteiro do time\n"
+        abrir = Path.open
+
+        def abrir_com_colisao(caminho, mode="r", *args, **kwargs):
+            if caminho == roteiro and mode == "xb":
+                with abrir(roteiro, "xb") as documento_do_time:
+                    documento_do_time.write(conteudo_do_time)
+            return abrir(caminho, mode, *args, **kwargs)
+
+        # Act
+        with mock.patch.object(Path, "open", autospec=True, side_effect=abrir_com_colisao):
+            acoes = self.instalar(sobrescrever=True)
+
+        # Assert
+        self.assertEqual(self.acao_de(acoes, "ops/roteiro.md"), "proprio-do-destino")
+        self.assertEqual(roteiro.read_bytes(), conteudo_do_time)
+
+
 class TesteMesclagemDeGitignore(Base):
     def test_criado_quando_ausente(self):
         self.instalar()
@@ -244,6 +399,21 @@ class TesteMesclagemDeGitignore(Base):
         acoes = self.instalar()
         self.assertEqual((self.destino / ".gitignore").read_text(encoding="utf-8"), primeiro)
         self.assertEqual(self.acao_de(acoes, ".gitignore"), "ignorado-igual")
+
+    def test_reaplica_regra_env_apos_excecao_e_preserva_o_conteudo_existente(self):
+        # Arrange
+        arquivo = self.destino / ".gitignore"
+        anterior = b"# exclus\xf5es locais\r\n.env*\r\n!ops/.env.local"
+        arquivo.write_bytes(anterior)
+
+        # Act
+        acoes = self.instalar()
+
+        # Assert
+        texto = arquivo.read_bytes()
+        self.assertTrue(texto.startswith(anterior + b"\r\n"))
+        self.assertGreater(texto.rindex(b"\r\n.env*\r\n"), texto.index(b"!ops/.env.local"))
+        self.assertEqual(self.acao_de(acoes, ".gitignore"), "mesclado")
 
 
 class TesteRegraDeSpecs(Base):

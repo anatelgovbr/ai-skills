@@ -20,10 +20,11 @@ O conteúdo é genérico e vale para qualquer projeto. Ele é distribuído pela 
 | Regras de código, limites de escrita e padrões do projeto | `AGENTS.md`, na raiz do repositório |
 | Regra que o agente segue ao editar uma fase do SpecKit | `.agents/references/speckit.md` |
 | Formato do relatório de revisão técnica, para a skill de revisão do projeto | `.agents/references/template-revisao-tecnica.md` |
-| O que este sistema faz e como rodar o ambiente | `README.md`, na raiz do repositório |
+| O que este sistema faz | `README.md`, na raiz do repositório |
+| Como rodar, verificar e testar o sistema | Documentação de operação do projeto, em `ops/` ou no `README.md` da raiz |
 
 ## Manutenção desta pasta
 
 Os arquivos daqui são distribuídos pela skill `stack-ai-init` e chegam iguais em todo repositório que recebe a stack. Ao alterar qualquer um deles, altere também a cópia da skill, na mesma entrega. Sem isso, as duas versões passam a divergir e a conferência da instalação deixa de ser confiável.
 
-Pelo mesmo motivo, não escreva aqui nada específico deste projeto. Conteúdo específico vai para o `README.md` da raiz ou para o `AGENTS.md`.
+Registre informações específicas do projeto no `README.md` da raiz, no `AGENTS.md` ou na documentação de operação.

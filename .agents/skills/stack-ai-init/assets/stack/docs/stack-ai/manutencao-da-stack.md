@@ -146,7 +146,7 @@ da stack que estão desatualizados.
 Autorizo substituir os arquivos que divergirem da versão distribuída hoje.
 ```
 
-Quatro arquivos nunca são substituídos por essa atualização, porque o conteúdo deles é do projeto: `AGENTS.md`, `CLAUDE.md`, o `README.md` da raiz e `docs/architecture/README.md`.
+A atualização preserva `AGENTS.md`, `CLAUDE.md`, o `README.md` da raiz e `docs/architecture/README.md`. Em `ops/`, ela acrescenta apenas os arquivos da carga que estiverem ausentes. A documentação e as configurações existentes são do projeto.
 
 Alguns arquivos divergem por natureza e vão aparecer como diferentes em toda conferência: o `.gitignore`, o `.vscode/settings.json` e o `.claude/settings.json` recebem acréscimos da stack e mantêm o que o time já tinha. Divergência neles é esperada e não é problema.
 

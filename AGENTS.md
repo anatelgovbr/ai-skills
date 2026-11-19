@@ -35,10 +35,10 @@ O rigor cresce com a complexidade e o risco; guardrails, gates e regras do proje
 **Não presumir. Não esconder dúvida. Expor tradeoffs.**
 
 Antes de qualquer alteração:
-- Declarar as premissas adotadas. Em dúvida, perguntar.
+- Declarar as premissas adotadas. Em dúvida que mude o resultado, perguntar.
 - Se existem várias interpretações, apresentar todas e nomear o ponto que falta; escolher em silêncio não é opção.
 - Se existe caminho mais simples dentro dos padrões documentados, apresentar o caminho e a diferença e aguardar a escolha do desenvolvedor.
-- Se algo não está claro, parar, nomear o que confunde e perguntar.
+- Se algo não está claro, parar, nomear o que confunde e perguntar. Enquanto aguarda a resposta, seguir com o trabalho que não depende dela.
 - Em conflito entre documentos, seguir "Regras de Decisão".
 
 ### 2. Simplicidade primeiro
@@ -91,6 +91,8 @@ Antes da primeira edição, declarar plano com `Impacto Arquitetural` definido e
 Ao verificar:
 - Executar os gates obrigatórios e os critérios de sucesso verificáveis.
 - Repetir correção e verificação até todos passarem.
+- Erro, tempo esgotado, arquivo travado por outro processo, resultado vazio ou ferramenta com falha: diagnosticar e contornar com o acesso disponível (repetir, corrigir a chamada, usar outra ferramenta) antes de declarar impedimento. Bloqueio deliberado fica intocado e entra na resposta: área proibida sem autorização, guardrail, permissão negada pelo desenvolvedor ou pela ferramenta, sandbox, hook e arquivo sem permissão de escrita. O contorno usa o mesmo nível de acesso, sem `sudo` e sem contêiner para ganhar permissão.
+- Exceto o que depende do desenvolvedor, cada verificação deve ter prova de funcionamento!
 - Verificação que depende do desenvolvedor, como smoke manual, entra na resposta como pendente.
 - Informar impedimentos e pendências sem declarar a entrega concluída.
 
@@ -115,6 +117,8 @@ Teste de saída: cada item do checklist aparece na resposta final marcado, com o
 - Ler integralmente cada arquivo antes de editá-lo.
 - Agrupar operações independentes (leituras, buscas, comandos shell) em uma única mensagem; executar em sequência somente quando houver dependência entre elas.
 - Executar os testes e verificações documentados pelo projeto para o código alterado.
+- Escrever cada teste novo no padrão AAA (Arrange, Act, Assert): preparar o cenário (Arrange), executar uma única ação sobre a unidade testada (Act) e verificar o resultado esperado (Assert), com os três blocos separados e visíveis no código e o nome do teste descrevendo o comportamento verificado.
+- Ver cada teste novo falhar (red) antes da entrega: com o comportamento testado quebrado de forma temporária, o teste falha pelo motivo certo; com o código entregue, passa (green). Teste que continua green com o defeito é falso positivo: corrigir o teste. A resposta final traz o comando e a saída das execuções red e green.
 - Corrigir falhas introduzidas pela alteração antes de concluir a tarefa.
 - Não entregar código incompleto, morto ou com implementação pendente.
 
@@ -179,6 +183,21 @@ Estados de uma ADR, em ordem: `proposta -> aceita -> descontinuada`.
 
 Se a mudança tocar uma dimensão, liste `docs/architecture/adr/`, abra só as ADRs cujo título trate do mesmo assunto e confira pelo Status se a mudança segue ou altera uma ADR aceita. Quando a triagem indicar ADR, pare antes de editar, informe a dimensão e o fator, sugira um título curto e aguarde a decisão do desenvolvedor. Com a ADR aprovada, siga as regras de `docs/architecture/adr/README.md`.
 
+## Requisitos Ancorados
+
+`docs/requisitos-ancorados/` descreve o comportamento vigente do sistema: regras de negócio (`RN`), requisitos funcionais (`RF`) e requisitos técnicos (`RT`). Formato, IDs e templates em `docs/requisitos-ancorados/padrao/README.md`.
+
+- **Antes de alterar o sistema**: ler os requisitos de `docs/requisitos-ancorados/` ligados à mudança. Divergência entre requisito e código: parar, citar arquivo e linha dos dois lados e perguntar qual vale; nunca corrigir requisito ou código em silêncio.
+- **Especificação da feature (Spec Kit)**: preencher "Requisitos Ancorados Afetados" com cada ID que a mudança adiciona, altera ou retira; projeto sem requisitos documentados: "Nenhum".
+- **Tarefas (Spec Kit)**: com ID afetado, a última fase inclui a tarefa "Atualizar `docs/requisitos-ancorados/` com os IDs de Requisitos Ancorados Afetados".
+- **Entrega**: na mesma entrega do código, os arquivos de requisitos passam a descrever o novo estado. Requisito retirado sai do arquivo. ID novo usa o número seguinte ao maior já usado, conferido também no histórico do Git; nenhum ID é reutilizado.
+- **Resposta final**: listar cada ID adicionado, alterado ou retirado, com o motivo em uma frase, para a descrição da MR.
+- **Motivo**: os documentos de requisitos não têm campo de origem nem de justificativa; o motivo de cada mudança vai na descrição da MR ou na ADR. Nunca inventar motivo de negócio nem explicar requisito pela leitura do código. Requisito novo sem fonte conhecida: perguntar ao desenvolvedor.
+- **Mudança técnica**: passa pela triagem de "Decisões Arquiteturais"; com ADR, o requisito técnico cita o número da ADR e só muda quando a ADR estiver `aceita`.
+- **Projeto sem requisitos documentados**: não criar os requisitos sem pedido do desenvolvedor; com pedido, documentar só a parte que a mudança toca, a partir dos templates `docs/requisitos-ancorados/padrao/TEMPLATE-*.md`.
+
+Teste de saída: o diff altera `docs/requisitos-ancorados/` sempre que altera comportamento, restrição ou requisito de qualidade descrito ali, ou a resposta explica por que não altera.
+
 ## Regras de Escrita
 
 Salvo solicitação explícita em contrário, aplique estas regras às mensagens em linguagem natural destinada a pessoas durante a sessão e aos entregáveis textuais em português brasileiro. Em código, comandos, identificadores, nomes de APIs, caminhos, dados estruturados e outros elementos definidos por linguagem, formato, protocolo ou projeto, preserve a sintaxe, o idioma e as convenções próprios do artefato. Instruções específicas do entregável prevalecem sobre estas regras gerais de estilo.
@@ -190,3 +209,5 @@ Use termos técnicos quando forem necessários à precisão ou forem a denomina�
 Apresente primeiro a informação mais importante e evite introduções ou resumos que apenas repitam o conteúdo. Use subtítulos, listas e tabelas quando melhorarem a leitura, especialmente em textos longos ou sequências extensas, sem fragmentar artificialmente o texto. Siga a norma-padrão do português brasileiro e não crie flexões incompatíveis com ela.
 
 Preserve literalmente citações diretas e outros conteúdos que precisem permanecer exatos, salvo solicitação expressa de revisão. Apresente URLs como links associados a expressões descritivas quando o formato permitir.
+
+Link relativo em Markdown aponta só para arquivo existente que o Git não ignora: antes de criar o link, confira que `git check-ignore <caminho>` volta vazio. Arquivo ignorado pelo Git ou ainda inexistente é citado como caminho em código, sem link.

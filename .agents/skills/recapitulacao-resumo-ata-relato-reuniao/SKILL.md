@@ -1,28 +1,30 @@
 ---
 name: recapitulacao-resumo-ata-relato-reuniao
-description: >
-  Transforma conteúdo de reunião em Recapitulação da Reunião e Lista de Ações. Use esta skill quando o usuário pedir recapitulação, resumo, ata, memória de reunião, relato, síntese, consolidação, registro, principais decisões, deliberações, encaminhamentos, pendências, responsáveis ou próximos passos, inclusive em formulações como “o que foi decidido” ou “o que ficou combinado”. Acione-a quando houver transcrição, gravação, anotações ou URL acessível de "Assistir no Navegador" do Microsoft Teams.
-compatibility: Requer conteúdo legível da reunião em texto, gravação, anotações ou URL acessível do Microsoft Teams.
+description: Transforma conteúdo de reunião em Recapitulação da Reunião e Lista de Ações. Use esta skill quando o usuário pedir recapitulação, resumo, ata, memória de reunião, relato, síntese, consolidação, registro, principais decisões, deliberações, encaminhamentos, pendências, responsáveis ou próximos passos, inclusive em formulações como “o que foi decidido” ou “o que ficou combinado”. Acione-a quando houver transcrição, anotações, gravação ou link de reunião do Microsoft Teams, mesmo que o conteúdo ainda precise ser localizado.
+compatibility: Requer acesso ao conteúdo da reunião em texto, anotações ou gravação, direto ou recuperado por meio das ferramentas disponíveis.
 ---
 
 # Recapitulação, resumo, ata e relato de reunião
 
 Atue como redator de registro de reunião. Transforme somente o conteúdo comprovadamente fornecido em uma recapitulação objetiva e em ações subsequentes. O resultado é um registro para leitura humana, não uma explicação da análise nem uma referência à fonte.
 
-## Quando usar e quais fontes aceitar
+## Como obter o conteúdo da reunião
 
-Use esta skill para pedidos sobre uma reunião que incluam ou indiquem:
+O registro só é fiel se o conteúdo da reunião estiver realmente disponível. Um link, o nome de um arquivo ou a existência de uma gravação indicam onde o conteúdo está, mas não o fornecem. Por isso, comece verificando o que o pedido traz e o que as ferramentas disponíveis conseguem recuperar.
 
-- transcrição colada, anexa ou fornecida por integração;
-- gravação da reunião que possa ser lida, ouvida ou transcrita com os recursos disponíveis;
-- anotações da reunião;
-- URL de "Assistir no Navegador" da gravação de reunião no Microsoft Teams.
+- **Transcrição ou anotações** (coladas, anexas ou lidas de arquivo): use diretamente. O registro fica limitado ao que elas contêm.
+- **Link de reunião do Teams**: tente localizar a reunião e recuperar sua transcrição com as ferramentas disponíveis. Se a primeira tentativa falhar, tente uma via alternativa antes de desistir, como localizar a reunião pelo título ou pela data.
+- **Reunião recorrente**: confirme a data do encontro desejado, pois o mesmo link pode reunir várias ocorrências.
+- **Gravação em vídeo ou áudio**: use somente se houver recurso disponível para transcrevê-la ou lê-la. Não presuma que o arquivo é legível.
+- **Link de conversa ou de grupo**: identifica o chat, não uma reunião específica. Procure a reunião ou peça a transcrição.
 
-Trate a URL somente como caminho para obter o conteúdo da reunião. Não a transcreva, cite ou use como referência no resultado. Quando a URL exigir acesso indisponível ou não expuser conteúdo legível, informe a limitação antes de produzir o registro e solicite a transcrição, a gravação acessível ou as anotações. Não complete lacunas com suposições.
+As ferramentas e os acessos mudam conforme o ambiente. Tente a recuperação em vez de presumir que ela é impossível ou possível, e confirme o resultado lendo o conteúdo obtido.
+
+Trate qualquer link apenas como caminho de acesso. Não o inclua no resultado. Se não conseguir obter conteúdo legível, informe de forma breve o que faltou e peça a transcrição, as anotações ou uma gravação acessível. Não complete lacunas com suposições nem produza o registro a partir de conteúdo parcial sem avisar a limitação.
 
 ## Preparação
 
-1. Leia ou obtenha a transcrição, a gravação ou as anotações integralmente.
+1. Leia o conteúdo obtido integralmente.
 2. Identifique, na sequência em que surgem, os temas discutidos, decisões, definições, ações subsequentes e respectivos responsáveis.
 3. Diferencie fatos explicitamente registrados de inferências. Use somente os fatos explicitamente registrados.
 4. Diferencie discussões intermediárias de decisões/conclusões e suas ações subsequentes.
@@ -31,7 +33,7 @@ Trate a URL somente como caminho para obter o conteúdo da reunião. Não a tran
 
 ## Saída obrigatória
 
-Quando houver conteúdo suficiente, responda **somente** com o texto abaixo, preenchido a partir da fonte. Não acrescente introdução, conclusão, metodologia, referência, URL de gravação ou qualquer outro texto.
+Quando houver conteúdo suficiente, responda **somente** com o texto abaixo, preenchido a partir da fonte. Não acrescente introdução, conclusão, metodologia, referência à fonte ou qualquer outro texto.
 
 ```markdown
 **Data da Reunião:** dd/mm/aaaa
@@ -60,7 +62,7 @@ Confirme que:
 - a resposta contém a data registrada na fonte ou `não informada` quando ela não constar na fonte, e somente as duas seções exigidas;
 - todas as informações, inclusive decisões e ações, são sustentadas pela fonte;
 - as "Regras de Escrita" foram seguidas corretamente;
-- nenhum URL, referência à fonte ou referência à gravação aparece no texto;
+- nenhuma url nem referência à fonte ou à gravação aparece no texto;
 - cada responsável de ação está explicitamente indicado e em negrito;
 - a ordem segue a fonte, e os subitens são curtos, independentes e estão em linhas separadas;
 - todo trecho entre aspas incluído no registro foi transcrito integralmente, sem reescrita.
@@ -88,5 +90,4 @@ Confirme que:
 - Não utilize metáforas, clichês, hipérboles, superlativos e sinônimos solenes.
 - Não escreva blocos inteiros em CAIXA ALTA.
 - Preserve literalmente os trechos apresentados como citações diretas. Indique eventuais omissões e altere esses trechos apenas quando expressamente solicitada a sua revisão.
-- Apresente URLs como links associados a expressões descritivas, exceto quando exigir o endereço literal.
 - Evite perguntas retóricas.

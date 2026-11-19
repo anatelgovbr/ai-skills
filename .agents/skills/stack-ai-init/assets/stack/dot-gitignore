@@ -10,4 +10,6 @@
 # Python: cache de bytecode gerado ao rodar os scripts e testes das skills.
 __pycache__/
 
+.env*
+
 /specs
