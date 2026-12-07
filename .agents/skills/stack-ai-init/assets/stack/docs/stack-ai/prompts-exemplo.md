@@ -31,7 +31,7 @@
 	- [Projeto sem Docker](#projeto-sem-docker)
 	- [Analisar o repositório e planejar os testes unitários](#analisar-o-repositório-e-planejar-os-testes-unitários)
 - [manual-creator-scan-codebase](#manual-creator-scan-codebase)
-	- [Preparar o adaptador do manual](#preparar-o-adaptador-do-manual)
+	- [Preparar o adaptador do sistema ou módulo](#preparar-o-adaptador-do-sistema-ou-módulo)
 	- [Criar um manual de uso](#criar-um-manual-de-uso)
 	- [Atualizar um manual de uso](#atualizar-um-manual-de-uso)
 	- [Verificar um manual de uso sem escrita](#verificar-um-manual-de-uso-sem-escrita)
@@ -46,6 +46,8 @@
 	- [Criar o prompt a partir de uma especificação](#criar-o-prompt-a-partir-de-uma-especificação)
 	- [Otimizar um prompt que já existe](#otimizar-um-prompt-que-já-existe)
 	- [Executar o prompt criado](#executar-o-prompt-criado)
+- [impeccable](#impeccable)
+	- [Avaliar a interface existente](#avaliar-a-interface-existente)
 - [Documentos para agentes de IA](#documentos-para-agentes-de-ia)
 	- [Revisar o AGENTS.md do projeto](#revisar-o-agentsmd-do-projeto)
 	- [Revisar a escrita de uma skill](#revisar-a-escrita-de-uma-skill)
@@ -855,7 +857,7 @@ Na criação e atualização, a skill prepara ou revalida o adaptador, investiga
 
 A criação, atualização e verificação exigem adaptador existente e atualizado frente à codebase do alvo; a skill avalia e executa sua preparação prévia quando necessário. A atualização preserva conhecimento prévio e inclui somente melhorias editoriais necessárias, com conferências próprias e revisão adversarial de necessidade e equivalência. Mudança de mérito exige decisão específica. Depois da preparação do adaptador, a verificação entrega somente o relatório, sem alterar manual e imagens. Código disponível não comprova versão implantada ou conteúdo dinâmico; lacunas e prints pendentes são reportados no chat.
 
-### Preparar o adaptador do sistema/módulo
+### Preparar o adaptador do sistema ou módulo
 
 Use para criar ou atualizar somente o adaptador, sem gerar manuais. A escolha dos destinatários e do alcance de cada futuro manual fica para sua criação.
 
@@ -1118,6 +1120,23 @@ Se algum limite for atingido antes da aprovação, pare e me devolva o estado CA
 
 ---
 
+## impeccable
+
+Use para projetar, avaliar ou refinar uma interface. O exemplo abaixo usa a revisão de experiência de uso de uma tela existente.
+
+### Avaliar a interface existente
+
+```text
+Use a skill `impeccable` no modo `critique` para avaliar <tela ou fluxo> em <URL, rota ou caminho do projeto>.
+
+Público e tarefa principal: <quem usa a interface e o que precisa fazer>.
+Telas ou estados relevantes: <por exemplo, celular e desktop, formulário preenchido e mensagem de erro>.
+
+Priorize os achados por impacto, com evidência da interface renderizada. Entregue a revisão antes de alterar arquivos.
+```
+
+---
+
 ## Documentos para agentes de IA
 
 A skill `writing-for-agents` revisa a escrita de um documento que um agente de IA lê: skill, `AGENTS.md`, `CLAUDE.md` e qualquer arquivo que um deles aponte. Ela não cria skill nem documento novo; criar skill é trabalho da `skill-creator`. Use-a em um `.md` que já existe, para o texto ficar mais claro e mais previsível para o agente. O texto da skill está em inglês; os prompts abaixo podem ir em português.
@@ -1224,12 +1243,12 @@ Me preocupa: permissão nova, desempenho da consulta quando uma categoria tem mu
 
 Use quando a sessão for gerar texto longo, como a revisão de segurança de um diretório inteiro, e você quiser o conteúdo sem a prosa em volta. O `caveman` corta artigo, ressalva e frase de cortesia. Ele não corta conteúdo técnico: termo técnico, trecho de código, nome de classe ou de API e mensagem de erro saem literais, iguais ao modo normal. Código, mensagem de commit e descrição de PR também continuam em texto normal.
 
-A skill tem seis níveis, e três servem para o trabalho do dia a dia. O `lite` mantém frase completa e tira só o excesso. O `full` é o padrão e usa frase fragmentada. O `ultra` abrevia palavra de prosa (DB, config, req) e nunca abrevia nome de função, símbolo de código ou mensagem de erro. Os outros três (`wenyan-lite`, `wenyan-full` e `wenyan-ultra`) escrevem em chinês clássico e não têm uso aqui.
+Use `/caveman` para ativar as respostas concisas e `/caveman status` para consultar o estado atual.
 
-Na sequência, na mesma janela, envie o prompt real. Exemplo: envie `/caveman full` e depois o prompt de "Revisar uma pasta ou um arquivo" deste arquivo, para receber o mesmo relatório sem o texto de apoio. Para voltar ao normal, envie `stop caveman`.
+Na sequência, na mesma janela, envie o prompt real. Por exemplo, envie `/caveman` e depois o prompt de “Revisar uma pasta ou um arquivo” deste documento. Para voltar ao normal, envie `stop caveman`.
 
 O bloco abaixo não tem campo para preencher, então já é o texto final para copiar.
 
 ```text
-/caveman full
+/caveman
 ```

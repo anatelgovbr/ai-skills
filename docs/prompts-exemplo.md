@@ -34,10 +34,14 @@
 	- [Criar o prompt a partir de uma especificação](#criar-o-prompt-a-partir-de-uma-especificação)
 	- [Otimizar um prompt que já existe](#otimizar-um-prompt-que-já-existe)
 	- [Executar o prompt criado](#executar-o-prompt-criado)
-- [ciclo-design](#ciclo-design)
-	- [Rodar o ciclo com uma referência](#rodar-o-ciclo-com-uma-referência)
-	- [Rodar o ciclo sem referência escolhida](#rodar-o-ciclo-sem-referência-escolhida)
-	- [Continuar depois do limite de rodadas](#continuar-depois-do-limite-de-rodadas)
+- [impeccable](#impeccable)
+	- [Avaliar a interface existente](#avaliar-a-interface-existente)
+- [loop-de-design](#loop-de-design)
+	- [Revisar uma entrega com referência](#revisar-uma-entrega-com-referência)
+	- [Retomar a revisão após o limite de rodadas](#retomar-a-revisão-após-o-limite-de-rodadas)
+- [motion-graphics](#motion-graphics)
+	- [Planejar uma peça animada](#planejar-uma-peça-animada)
+	- [Revisar o vídeo e o áudio](#revisar-o-vídeo-e-o-áudio)
 - [recapitulacao-resumo-ata-relato-reuniao](#recapitulacao-resumo-ata-relato-reuniao)
 	- [Registrar uma reunião a partir da transcrição](#registrar-uma-reunião-a-partir-da-transcrição)
 	- [Registrar uma reunião a partir da gravação no Teams](#registrar-uma-reunião-a-partir-da-gravação-no-teams)
@@ -258,7 +262,7 @@ Na criação e atualização, a skill prepara ou revalida o adaptador, investiga
 
 A criação, atualização e verificação exigem adaptador existente e atualizado frente à codebase do alvo; a skill avalia e executa sua preparação prévia quando necessário. A atualização preserva conhecimento prévio e inclui somente melhorias editoriais necessárias, com conferências próprias e revisão adversarial de necessidade e equivalência. Mudança de mérito exige decisão específica. Depois da preparação do adaptador, a verificação entrega somente o relatório, sem alterar manual e imagens. Código disponível não comprova versão implantada ou conteúdo dinâmico; lacunas e prints pendentes são reportados no chat.
 
-### Preparar o adaptador do sistema/módulo
+### Preparar o adaptador do sistema ou módulo
 
 Use para criar ou atualizar somente o adaptador, sem gerar manuais. A escolha dos destinatários e do alcance de cada futuro manual fica para sua criação.
 
@@ -521,57 +525,72 @@ Se algum limite for atingido antes da aprovação, pare e me devolva o estado CA
 
 ---
 
-## ciclo-design
+## impeccable
 
-Recebe um objetivo e uma referência real e identifica o que torna essa referência boa. Depois põe quatro agentes de IA para trabalhar: um agente construtor, que cria e corrige a peça, e três agentes críticos, cada um em uma conversa separada e sem saber como o construtor trabalhou. Cada crítico olha uma coisa: se foi feito o que você pediu, se as regras do projeto foram respeitadas e se o resultado está no nível da referência. A peça só passa quando os três aprovam, ou o ciclo para no limite de rodadas.
+Use para projetar, avaliar ou refinar uma interface. O exemplo abaixo usa a revisão de experiência de uso de uma tela existente.
 
-A skill começa por uma entrevista de cinco perguntas e espera a resposta. Trazer as respostas já no primeiro prompt encurta essa etapa.
-
-A referência é a parte mais importante do pedido. Com uma referência vaga, o agente crítico inventa o próprio padrão de qualidade e aprova fácil.
-
-**Pré-requisito da seção:** uma ferramenta de IA que consiga abrir agentes auxiliares em conversa separada, porque é assim que os três críticos avaliam sem terem participado da construção. Some-se a isso alguma forma de ver o resultado pronto (captura de tela, sequência de imagens ou PDF) e as ferramentas que o seu objetivo exigir, como geração de imagem, vídeo ou voz. A skill confere tudo isso na fase de pré-verificação e diz qual crítico fica prejudicado se algo faltar.
-
-### Rodar o ciclo com uma referência
-
-**Pré-requisito:** a referência acessível ao agente, seja um link que ele consiga abrir ou um arquivo local.
-
-**Prompt:**
+### Avaliar a interface existente
 
 ```text
-Use a skill `ciclo-design` para criar <o que será construído e qual é o tamanho ou a duração>.
+Use a skill `impeccable` no modo `critique` para avaliar <tela ou fluxo> em <URL, rota ou caminho do projeto>.
 
-Referência que eu considero excelente: <link de página, arquivo ou peça que eu consiga abrir>
-Arquivos que você deve usar: <se houver: sistema de design, guia de marca, roteiro, versão atual>
-Modelos: <ex.: "custo-benefício", ou o modelo de cada agente>
-Máximo de rodadas: <número>
+Público e tarefa principal: <quem usa a interface e o que precisa fazer>.
+Telas ou estados relevantes: <por exemplo, celular e desktop, formulário preenchido e mensagem de erro>.
 
-Siga com a entrevista se ainda faltar alguma coisa.
+Priorize os achados por impacto, com evidência da interface renderizada. Entregue a revisão antes de alterar arquivos.
 ```
 
-### Rodar o ciclo sem referência escolhida
+---
 
-**Prompt:**
+## loop-de-design
+
+Defina critérios verificáveis e coordene uma revisão visual independente da entrega real. Use o briefing, o roteiro e as referências que já estiverem disponíveis.
+
+### Revisar uma entrega com referência
 
 ```text
-Use a skill `ciclo-design` para criar <o que será construído>.
+Use a skill `loop-de-design` para revisar <arquivo ou tela renderizada>.
 
-Ainda não tenho referência escolhida: proponha três, explique em uma linha por que cada uma serviria e espere minha escolha antes de continuar.
+Objetivo da entrega e público: <o que a peça precisa comunicar e para quem>.
+Referência e função: <arquivo ou link acessível e o que ele orienta, se houver>.
+Materiais aprovados: <briefing, roteiro, guia visual ou versão de base, se houver>.
+Escopo da revisão: <entrega completa ou aspectos específicos, como hierarquia e legibilidade>.
+
+Mostre os critérios antes de revisar e vincule cada parecer à versão avaliada.
 ```
 
-### Continuar depois do limite de rodadas
-
-Use quando o ciclo parou no limite com alguma reprovação em aberto.
-
-**Pré-requisito:** a mesma sessão do ciclo anterior, ou a página de progresso que ele manteve.
-
-**Prompt:**
+### Retomar a revisão após o limite de rodadas
 
 ```text
-O ciclo parou no limite de rodadas com <crítico ou peça> ainda reprovado.
+Use a skill `loop-de-design` para retomar a revisão de <peça ou trecho> a partir de <arquivo avaliado e registro dos pareceres>.
 
-Mostre a principal lacuna atual, o que já foi tentado e quantas rodadas cada peça consumiu. Depois siga por mais <número> rodadas apenas em <peça>, sem mexer no que já foi aprovado.
+Continue por mais <número> rodadas apenas nos critérios reprovados e preserve as partes já aprovadas.
+```
 
-Nenhuma reprovação vira aprovação por causa do limite.
+---
+
+## motion-graphics
+
+Use para planejar, criar, adaptar ou revisar peças animadas. O agente confirma o escopo antes da primeira produção e apresenta uma estimativa para aprovação quando houver geração externa.
+
+### Planejar uma peça animada
+
+```text
+Use a skill `motion-graphics` para planejar <peça e objetivo> para <público>.
+
+Formato e duração: <proporção, canal de entrega e duração, se definidos>.
+Áudio: <locução, música, efeitos ou ausência de áudio, se definido>.
+Referências e materiais: <arquivos ou links e o papel de cada um, se houver>.
+
+Confirme comigo a direção e o método de produção. Se houver geração externa, apresente a estimativa para aprovação.
+```
+
+### Revisar o vídeo e o áudio
+
+```text
+Use a skill `motion-graphics` para revisar <arquivo de vídeo> com base em <briefing e referência, se houver>.
+
+Inspecione o vídeo e o áudio e indique os instantes relevantes para leitura, ritmo, transições e som. Informe o que conseguiu verificar e o que precisa de ajuste.
 ```
 
 ---

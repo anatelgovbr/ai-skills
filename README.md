@@ -2,7 +2,7 @@
 
 Curadoria de skills de agente de IA mantida pela Anatel.
 
-Este repositório reúne, em um só lugar, skills escritas pela Anatel e skills de terceiros selecionadas, revisadas e versionadas pela Agência.
+Este repositório reúne, em um só lugar, skills de autoria própria e skills de terceiros selecionadas, revisadas e versionadas pela Agência.
 
 Toda skill daqui é agnóstica: as regras, os formatos e os critérios de qualidade que ela aplica não dependem da linguagem, do sistema ou da estrutura de nenhum projeto em particular, o que permite instalá-la em qualquer repositório.
 
@@ -87,30 +87,48 @@ Nos demais projetos, consulte a documentação da sua ferramenta para saber em q
 
 Montar a estrutura de agentes de um repositório inteiro é outra tarefa, e quem faz isso é a skill `stack-ai-init`, no [Passo 1. Instalar a estrutura com a `stack-ai-init`](#passo-1-instalar-a-estrutura-com-a-stack-ai-init).
 
-Depois de instalar, os prompts prontos para usar cada skill estão em [`docs/prompts-exemplo.md`](./docs/prompts-exemplo.md).
+Depois de instalar, consulte os exemplos de acionamento em [`docs/prompts-exemplo.md`](./docs/prompts-exemplo.md).
 
 ## Skills Disponíveis
 
 Para origem, revisão e licença das skills de terceiros, consulte [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
 
+### Skills de autoria própria
+
 | Skill | Use para | Acionamento |
 |---|---|---|
-| `caveman` | Comprimir o formato das respostas | `/caveman`, `/caveman lite` ou `/caveman ultra` |
-| `ciclo-design` | Executar ciclo crítico de design com referência real | Automático ou `/ciclo-design` |
-| `configuracao-de-testes-unitarios` | Diagnosticar a infraestrutura de um projeto e planejar a configuração de testes unitários e de cobertura, sem meta | Automático ou pelo nome exato |
+| `configuracao-de-testes-unitarios` | Diagnosticar a infraestrutura de um projeto e planejar a configuração de testes unitários e de cobertura, sem definir meta de cobertura | Automático ou pelo nome exato |
 | `conformidade-de-escrita-normativa` | Analisar a conformidade de redação de minutas de atos normativos brasileiros e entregar apenas o relatório de conformidade | Automático ou pelo nome exato |
 | `dicionario-dados-db-scan-codebase-docs` | Gerar ou verificar dicionários de dados e changelogs estruturais | Automático ou pelo nome exato |
-| `docx` | Criar, editar ou analisar documentos Word | Automático ou pelo nome exato |
 | `escrita-em-linguagem-simples-pt-br` | Escrever ou reescrever textos em Linguagem Simples para o cidadão ou outro público-alvo informado | Automático ou pelo nome exato |
-| `frontend-design` | Projetar ou reformular interface frontend | Automático ou pelo nome exato |
 | `gauntlet-loop-forge` | Criar ou otimizar prompt de execução do Gauntlet Loop | Automático ou pelo nome exato |
 | `manual-creator-scan-codebase` | Criar, atualizar ou verificar manuais de uso em Markdown a partir da codebase, com adaptador e personas | Automático ou pelo nome exato |
-| `pdf` | Criar, editar ou analisar arquivos PDF | Automático ou pelo nome exato |
-| `pptx` | Criar, editar ou analisar apresentações PowerPoint | Automático ou pelo nome exato |
 | `recapitulacao-resumo-ata-relato-reuniao` | Produzir recapitulação e lista de ações de reunião a partir de transcrição, gravação, anotações ou URL do Teams | Automático ou pelo nome exato |
-| `skill-creator` | Criar, editar, melhorar e avaliar skills | Automático ou `/skill-creator` |
 | `stack-ai-build-project-context` | Investigar uma codebase e gerar ou atualizar a base operacional para agentes | Automático ou pelo nome exato |
 | `stack-ai-init` | Instalar, atualizar ou verificar a stack em outro repositório | Automático ou pelo nome exato |
+
+### Skills de terceiros
+
+| Skill | Use para | Acionamento |
+|---|---|---|
+| `algorithmic-art` | Criar arte generativa com p5.js | Automático ou pelo nome exato |
+| `brand-guidelines` | Aplicar a identidade visual da Anthropic a um artefato | Automático ou pelo nome exato |
+| `canvas-design` | Criar peças gráficas estáticas em PNG ou PDF | Automático ou pelo nome exato |
+| `caveman` | Responder com concisão e preservar os detalhes técnicos | `/caveman` |
+| `discernment-nudge` | Propor perguntas para conferir fatos, premissas e lacunas em respostas substantivas | Automático ou pelo nome exato |
+| `docx` | Criar, editar ou analisar documentos Word | Automático ou pelo nome exato |
+| `frontend-design` | Projetar ou reformular interface frontend | Automático ou pelo nome exato |
+| `grill-me` | Entrevistar sobre um plano ou design, com uma pergunta por vez | `/grill-me` |
+| `grilling` | Testar um plano ou design em rodadas de perguntas | "Grilling" ou pelo nome exato |
+| `impeccable` | Projetar, avaliar ou refinar interfaces e orientar o visual de apresentações e documentos | Automático ou pelo nome exato |
+| `internal-comms` | Redigir comunicados internos, relatórios de andamento e respostas frequentes | Automático ou pelo nome exato |
+| `loop-de-design` | Definir critérios e coordenar a revisão visual independente de uma entrega | Automático ou pelo nome exato |
+| `motion-graphics` | Planejar, criar, adaptar e revisar peças animadas | Automático ou pelo nome exato |
+| `pdf` | Criar, editar ou analisar arquivos PDF | Automático ou pelo nome exato |
+| `pptx` | Criar, editar ou analisar apresentações PowerPoint | Automático ou pelo nome exato |
+| `skill-creator` | Criar, editar, melhorar e avaliar skills | Automático ou `/skill-creator` |
+| `theme-factory` | Aplicar um tema visual a documentos, slides e páginas | Automático ou pelo nome exato |
+| `web-artifacts-builder` | Criar artefatos HTML interativos com React e empacotá-los em um único arquivo | Automático ou pelo nome exato |
 | `writing-for-agents` | Escrever documentação consumida por agentes e modificar `AGENTS.md` ou `CLAUDE.md` | Automático ou pelo nome exato |
 | `xlsx` | Criar, editar ou analisar planilhas | Automático ou pelo nome exato |
 
@@ -139,7 +157,7 @@ A skill deposita na raiz do repositório de destino:
 
 Ela não lê o código do destino e não escreve nada sobre o projeto. O que já existe no destino é preservado.
 
-O catálogo do `ai-skills` inclui skills que ficam fora dessa seleção mínima e continuam mantidas na raiz deste projeto. A `stack-ai-build-project-context` enriquece a instalação com o conhecimento do destino, sem instalar as skills excluídas da carga.
+A seleção inclui `impeccable`. As skills `loop-de-design` e `motion-graphics` estão disponíveis no catálogo para instalação individual. A `stack-ai-build-project-context` enriquece a instalação com o conhecimento do destino, sem instalar as skills excluídas da carga.
 
 Para conhecer a stack antes de instalar, leia a documentação que ela leva, em [`.agents/skills/stack-ai-init/assets/stack/docs/stack-ai/README.md`](./.agents/skills/stack-ai-init/assets/stack/docs/stack-ai/README.md).
 

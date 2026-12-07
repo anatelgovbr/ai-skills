@@ -36,7 +36,7 @@ Se voce acha que a carga precisa mudar, o caminho e editar `assets/` desta skill
 | `ops/` | `README.md` introdutório e `roteiro.md` para planejar ambientes e testes. Cada documento é criado quando falta, inclusive em uma pasta existente |
 | `.agents/references/` | `speckit.md`, a regra de manutencao das fases; `template-revisao-tecnica.md`, o formato do relatorio de revisao tecnica, para a skill de revisao do projeto |
 | `.agents/security/` | `guia-seguranca.md`, 19 topicos de risco agnosticos de linguagem, com rastreio para OWASP Top 10:2025 e CWE; `mapa-cwe-guia.md`, ponte da `owasp-playbook`, com a traducao de CWE para topico e as secoes que o projeto preenche |
-| `.agents/skills/` | 22 skills: a `skill-creator`, as 10 fases do SpecKit em `speckit-<fase>/`, a `owasp-playbook`, com o OWASP Secure Agent Playbook copiado em `upstream/`, e 10 skills de apoio: 4 de terceiros (`caveman`, `grill-me`, `grilling` e `writing-for-agents`), a `frontend-design` da Anthropic e 5 mantidas pela Anatel no repositorio `ai-skills` (`configuracao-de-testes-unitarios`, `dicionario-dados-db-scan-codebase-docs`, `gauntlet-loop-forge`, `manual-creator-scan-codebase` e `stack-ai-build-project-context`) |
+| `.agents/skills/` | 23 skills: a `skill-creator`, as 10 fases do SpecKit em `speckit-<fase>/`, a `owasp-playbook` e 11 skills de apoio, entre elas `impeccable`. O [inventário da carga](references/payload.md#inventario) lista os arquivos e as origens |
 | `.claude/` | `settings.json`, que registra o marketplace local e liga o plugin `stack-ai` |
 | `.claude-plugin/` | `marketplace.json`, o plugin local que aponta o Claude Code para `.agents/skills/`; o nome do marketplace sai do diretorio de destino |
 | `.github/` | `copilot-instructions.md` |

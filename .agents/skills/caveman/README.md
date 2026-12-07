@@ -1,33 +1,37 @@
 # caveman
 
+> Local adaptation by Anatel: commands describe the bundled skill, and plugin setup refers to the upstream project.
+
 Talk like smart caveman. Same brain, fewer tokens.
 
 ## What it does
 
-Compress every model response to caveman-style prose. Drops articles, filler, pleasantries, and hedging. Keeps every technical detail, code block, error string, and symbol exact. Cuts ~65-75% of output tokens with full accuracy preserved. Mode persists for the whole session until changed or stopped.
+Makes the model answer first and cut the ceremony: no greeting, hedging,
+filler, recap, or closer. Articles drop when the sentence still reads in one
+pass. Code, commands, paths, numbers, and exact error strings never change.
+Mode persists until stopped.
 
-Six intensity levels:
-
-| Level | What change |
-|-------|-------------|
-| `lite` | Drop filler/hedging. Sentences stay full. Professional but tight. |
-| `full` | Default. Drop articles, fragments OK, short synonyms. |
-| `ultra` | Bare fragments. Abbreviations (DB, auth, fn). Arrows for causality. |
-| `wenyan-lite` | Classical Chinese register, light compression. |
-| `wenyan-full` | Maximum 文言文. 80-90% character reduction. |
-| `wenyan-ultra` | Extreme classical compression. |
-
-Auto-clarity rule: caveman drops to normal prose for security warnings, irreversible-action confirmations, multi-step sequences where fragment ambiguity risks misread, and when user repeats a question. Resumes after the clear part.
+Caveman drops to normal prose for security warnings,
+irreversible-action confirmations, step sequences a fragment could scramble,
+and a user who repeats a question. Resumes after the clear part.
 
 ## How to invoke
 
 ```
-/caveman              # full mode (default)
-/caveman lite         # lighter compression
-/caveman ultra        # extreme compression
-/caveman wenyan       # classical Chinese
+/caveman              # activate concise replies
+/caveman status       # show current mode without changing it
 stop caveman          # back to normal prose
 ```
+
+The upstream Claude Code and OpenCode plugins read stored mode state. Without
+a mode hook, use the conversation state and mark it `(not tracked by this host)`.
+
+With the upstream Claude Code plugin, start sessions with normal prose by setting
+`{"defaultMode":"manual"}` in `.caveman.json` for one project or
+`~/.config/caveman/config.json` for your user. You can also set
+`CAVEMAN_DEFAULT_MODE=manual`. Then `/caveman` activates the voice. Stop persists across compaction and resume. A fresh session starts off again. This startup policy is Claude Code-only:
+OpenCode keeps its caveman default because the installer also supplies static
+activation rules.
 
 ## Example output
 
@@ -36,13 +40,10 @@ Question: "Why does my React component re-render?"
 Normal prose:
 > Your component re-renders because you create a new object reference each render. Wrapping it in `useMemo` will fix the issue.
 
-Caveman (full):
-> New object ref each render. Inline object prop = new ref = re-render. Wrap in `useMemo`.
-
-Caveman (ultra):
-> Inline obj prop → new ref → re-render. `useMemo`.
+caveman:
+> New object ref each render, so React re-renders. Wrap the prop in `useMemo`.
 
 ## See also
 
-- [`SKILL.md`](./SKILL.md) — full LLM-facing instructions
-- [Caveman README](https://github.com/JuliusBrussee/caveman/blob/v1.9.0/README.md) — repo overview, install, benchmarks
+- [`SKILL.md`](./SKILL.md): full LLM-facing instructions
+- [Upstream Caveman project](https://github.com/JuliusBrussee/caveman/tree/c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4): installation and benchmarks

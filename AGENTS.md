@@ -142,9 +142,12 @@ Teste de saída: cada item do checklist aparece na resposta final marcado, com o
 
 - Criar, editar, validar ou avaliar uma skill: `skill-creator`.
 - Escrever documentação consumida por agentes ou modificar `AGENTS.md` ou `CLAUDE.md`: `writing-for-agents`.
-- Gerar dicionário de dados ou changelog estrutural a partir de codebase e banco: `dicionario-dados-db-scan-codebase-docs`.
+- Criar, atualizar ou verificar dicionário de dados ou changelog estrutural a partir de codebase e banco: `dicionario-dados-db-scan-codebase-docs`.
+- Criar, atualizar ou verificar manual de uso em Markdown a partir da codebase: `manual-creator-scan-codebase`.
 - Projetar ou reformular uma interface frontend com direção visual intencional: `frontend-design`.
-- Executar um ciclo crítico de design com referência real e críticos independentes: `ciclo-design`.
+- Avaliar ou refinar o visual, a acessibilidade e a responsividade de interfaces, ou orientar a direção visual de apresentações e documentos: `impeccable`.
+- Definir critérios e coordenar a revisão visual independente da entrega renderizada: `loop-de-design`.
+- Planejar, criar, adaptar ou revisar peças de motion graphics e avaliar o vídeo e o áudio ao longo do tempo: `motion-graphics`.
 - Criar, editar ou analisar documento Word (`.docx` ou `.dotx`): `docx`; arquivo PDF: `pdf`; apresentação, deck ou arquivo `.pptx`/`.potx`: `pptx`; planilha (`.xlsx`, `.xlsm`, `.xltx`, `.csv` ou `.tsv`): `xlsx`.
 - Escrever ou reescrever texto em Linguagem Simples em português brasileiro: `escrita-em-linguagem-simples-pt-br`.
 - Produzir recapitulação, resumo, ata ou lista de ações de reunião: `recapitulacao-resumo-ata-relato-reuniao`.

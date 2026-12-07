@@ -1,0 +1,6 @@
+interface:
+  display_name: "Loop de Design"
+  short_description: "Critérios e revisão independente de entregas visuais"
+  default_prompt: "Use $loop-de-design para revisar a entrega visual com o brief existente, critérios observáveis e previews da candidata."
+policy:
+  allow_implicit_invocation: true

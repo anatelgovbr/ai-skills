@@ -1,46 +1,34 @@
 # Avisos de terceiros
 
-O projeto é distribuído sob a GNU General Public License v3.0 (GPL-3.0), conforme [`LICENSE`](./LICENSE). Este arquivo é a fonte de proveniência, revisão, licença e condição de distribuição do material de terceiros mantido no checkout. A tabela do README serve somente para descoberta e acionamento.
-
-As skills vendorizadas mantêm suas próprias licenças. Os textos Apache-2.0 acompanham `frontend-design` e `skill-creator`; os avisos MIT de `caveman` e `writing-for-agents` estão reproduzidos abaixo. Nenhuma skill vendorizada tinha um `NOTICE` próprio no snapshot registrado. Se uma origem passar a fornecer esse arquivo, preserve seu conteúdo legível em um `NOTICE` na raiz ou neste documento, conforme a licença aplicável.
-
-Esta separação é uma decisão de organização adequada ao projeto, não uma dispensa de obrigações das licenças. O README mantém somente a descoberta e o acionamento das skills, enquanto este arquivo concentra origem, revisão, licença e condição de distribuição. Assim, a tabela principal continua legível sem perder a proveniência necessária para auditoria. Avisos legais fornecidos pela origem continuam tendo precedência e devem ser preservados integralmente quando aplicáveis.
+O projeto é distribuído sob a GNU General Public License v3.0 (GPL-3.0), conforme [`LICENSE`](./LICENSE). As skills de terceiros mantêm as licenças e os avisos indicados neste documento. As cópias da stack levam os avisos e os textos de licença aplicáveis.
 
 ## Skills vendorizadas
 
 | Skill | Origem | Revisão | Licença | Registro |
 |---|---|---|---|---|
-| `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/tree/v1.9.0) | `v1.9.0` | [MIT](https://raw.githubusercontent.com/JuliusBrussee/caveman/v1.9.0/LICENSE) | [`payload.md`](./.agents/skills/stack-ai-init/references/payload.md) |
+| `algorithmic-art` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/algorithmic-art/LICENSE.txt) |
+| `brand-guidelines` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/brand-guidelines) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/brand-guidelines/LICENSE.txt) |
+| `canvas-design` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/canvas-design/LICENSE.txt) |
+| `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/tree/c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4/skills/caveman) | `c1b12c1` | Apache-2.0, com aviso MIT para contribuições anteriores à versão 3.0.0 | [`LICENSE.txt`](./.agents/skills/caveman/LICENSE.txt), [`LICENSE-MIT`](./.agents/skills/caveman/LICENSE-MIT) e [`NOTICE`](./.agents/skills/caveman/NOTICE) |
+| `discernment-nudge` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/discernment-nudge) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/discernment-nudge/LICENSE.txt) |
+| `docx` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/docx/LICENSE.txt) |
 | `frontend-design` | [Anthropic Skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Sem versionamento na origem; snapshot local no commit `38209b3` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | [`LICENSE.txt`](./.agents/skills/frontend-design/LICENSE.txt) |
+| `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grill-me) | `f72828b` | MIT | [`LICENSE.txt`](./.agents/skills/grill-me/LICENSE.txt) |
+| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling) | `f72828b` | MIT | [`LICENSE.txt`](./.agents/skills/grilling/LICENSE.txt) |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `skill-v4.13.2` (`179c391`) | Apache-2.0 | [`LICENSE`](./.agents/skills/impeccable/LICENSE) e [proveniência](./.agents/skills/impeccable/UPSTREAM.md) |
+| `internal-comms` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/internal-comms) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/internal-comms/LICENSE.txt) |
+| `loop-de-design` | [Felipe Borges, Loop de Design](https://github.com/Felpborges/loop-de-design) | `3.1` (`8607b50`), com adaptações locais | MIT | [`LICENSE`](./.agents/skills/loop-de-design/LICENSE) e [proveniência](./.agents/skills/loop-de-design/UPSTREAM.md) |
+| `motion-graphics` | Felipe Borges | Revisão local de 15/09/2026 | MIT | [`LICENSE`](./.agents/skills/motion-graphics/LICENSE), [revisão](./.agents/skills/motion-graphics/REVISION) e [atribuição](./.agents/skills/motion-graphics/ATTRIBUTION.md) |
+| `pdf` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/pdf/LICENSE.txt) |
+| `pptx` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/pptx/LICENSE.txt) |
 | `skill-creator` | [Anthropic Skills](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | Sem versionamento na origem; snapshot local no commit `38209b3` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | [`LICENSE.txt`](./.agents/skills/skill-creator/LICENSE.txt) |
-| `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/v1.2.3/skills/productivity/writing-for-agents) | `v1.2.3` | [MIT](https://raw.githubusercontent.com/mattpocock/skills/v1.2.3/LICENSE) | [`payload.md`](./.agents/skills/stack-ai-init/references/payload.md) |
+| `theme-factory` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/theme-factory/LICENSE.txt) |
+| `web-artifacts-builder` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/web-artifacts-builder) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/web-artifacts-builder/LICENSE.txt) |
+| `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/writing-for-agents) | `f72828b` | MIT | [`LICENSE.txt`](./.agents/skills/writing-for-agents/LICENSE.txt) |
+| `xlsx` | [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx) | `c82f95b` | Apache-2.0 | [`LICENSE.txt`](./.agents/skills/xlsx/LICENSE.txt) |
 
-### Avisos das licenças MIT
+## Componentes e adaptações
 
-#### `caveman`
+As licenças SIL Open Font License das fontes incluídas em `canvas-design` ficam ao lado dos arquivos das fontes, em `.agents/skills/canvas-design/canvas-fonts/`.
 
-Copyright (c) 2026 Julius Brussee
-
-MIT License
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-#### `writing-for-agents`
-
-Copyright (c) 2026 Matt Pocock
-
-MIT License
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-## Skills documentais fornecidas pelo host
-
-As skills documentais `docx`, `pdf`, `pptx` e `xlsx` presentes em `.agents/skills/` são materiais proprietários fornecidos pelo host. Os termos aplicáveis do acordo com a Anthropic estão em [`docx/LICENSE.txt`](./.agents/skills/docx/LICENSE.txt), [`pdf/LICENSE.txt`](./.agents/skills/pdf/LICENSE.txt), [`pptx/LICENSE.txt`](./.agents/skills/pptx/LICENSE.txt) e [`xlsx/LICENSE.txt`](./.agents/skills/xlsx/LICENSE.txt). Elas não estão sob a GPL-3.0 deste projeto e não devem ser tratadas como conteúdo redistribuível pelo projeto. A presença no checkout não autoriza copiar, alterar, empacotar, sublicenciar ou distribuir esses materiais; preserve os respectivos arquivos de licença e os termos do serviço quando o ambiente os disponibilizar.
+Os ajustes locais nas skills da Anthropic removem espaços finais e preservam o conteúdo dos avisos das fontes. Os ajustes locais em `caveman` alinham os comandos à skill distribuída e identificam o plugin de origem.

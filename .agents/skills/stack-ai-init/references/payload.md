@@ -5,13 +5,13 @@ Autoridade sobre: o que a skill distribui, o que fica de fora e por que, como a 
 ## Onde a carga fica
 
 ```text
-assets/stack/          os 664 arquivos, com os nomes com ponto mapeados para dot-
+assets/stack/          os 746 arquivos, com os nomes com ponto mapeados para dot-
 assets/estrutura.json  diretorios vazios e symlinks a recriar na instalacao
 ```
 
 `assets/stack/` e a fonte de verdade da stack e nao um gerador. Quem mantem edita esses arquivos direto. O instalador so copia o que esta la.
 
-Das skills de `.agents/skills/` deste repositório, somente nove entram na carga, em `.agents/skills/stack-ai-init/assets/stack/dot-agents/skills/<nome>/`: `caveman`, `configuracao-de-testes-unitarios`, `dicionario-dados-db-scan-codebase-docs`, `frontend-design`, `gauntlet-loop-forge`, `manual-creator-scan-codebase`, `skill-creator`, `stack-ai-build-project-context` e `writing-for-agents`. A cópia é feita à mão, sem script de sincronizacao. A carga nao leva o `LICENSE.txt` das skills: ela e uma instalacao da stack, nao a mantenedora, e origem, versão e licenca ficam registradas no `ai-skills`. Para conferir a paridade, rode a partir da raiz do repositorio `diff -rq -x __pycache__ -x LICENSE.txt -x README.md .agents/skills/<nome> .agents/skills/stack-ai-init/assets/stack/dot-agents/skills/<nome>`; o comando precisa voltar vazio, salvo a excecao abaixo.
+A carga inclui 12 skills mantidas ou vendorizadas na raiz deste repositório: `caveman`, `configuracao-de-testes-unitarios`, `dicionario-dados-db-scan-codebase-docs`, `frontend-design`, `gauntlet-loop-forge`, `grill-me`, `grilling`, `impeccable`, `manual-creator-scan-codebase`, `skill-creator`, `stack-ai-build-project-context` e `writing-for-agents`. A cópia é feita à mão em `assets/stack/dot-agents/skills/<nome>/`. As licenças e os avisos acompanham as cópias distribuídas quando aplicáveis. Para conferir a paridade a partir da raiz, rode `diff -rq -x __pycache__ .agents/skills/<nome> .agents/skills/stack-ai-init/assets/stack/dot-agents/skills/<nome>`. A cópia distribuída do `dicionario-dados-db-scan-codebase-docs` inclui um `README.md` que aponta para os prompts instalados em `docs/stack-ai/`. Nos demais arquivos, o comando deve voltar vazio.
 
 A fonte e a copia distribuida de `manual-creator-scan-codebase/SKILL.md` conservam integralmente as Regras de Escrita incorporadas, sem depender de uma skill fora da selecao minima. Os arquivos dessa skill devem ter o mesmo conteudo nas duas pastas.
 
@@ -25,7 +25,7 @@ A pasta `docs/architecture/` segue a mesma regra, com uma diferença: as ADRs re
 | `ops/` | 2 | `README.md` introdutório e `roteiro.md` para planejar ambientes e testes. Cada documento é copiado somente quando falta |
 | `.agents/references/` | 2 | `speckit.md`, a regra de manutenção das fases; `template-revisao-tecnica.md`, o formato do relatorio de revisao tecnica, com estados, severidades, origem temporal e limite de cada celula |
 | `.agents/security/` | 2 | `guia-seguranca.md`, os 19 topicos de risco agnosticos de linguagem; `mapa-cwe-guia.md`, a ponte da `owasp-playbook` |
-| `.agents/skills/` | 611 | 22 skills: os 17 arquivos da `skill-creator`, as 10 fases do SpecKit em `speckit-<fase>/`, os 506 arquivos da `owasp-playbook`, dos quais 505 sao a copia do OWASP Secure Agent Playbook em `upstream/`, e 10 skills de apoio em 78 arquivos: 4 de terceiros (`caveman`, `grill-me`, `grilling` e `writing-for-agents`), a `frontend-design` da Anthropic e 5 mantidas pela Anatel no `ai-skills` (`configuracao-de-testes-unitarios`, `dicionario-dados-db-scan-codebase-docs`, `gauntlet-loop-forge`, `manual-creator-scan-codebase` e `stack-ai-build-project-context`) |
+| `.agents/skills/` | 693 | 23 skills: a `skill-creator`, as 10 fases do SpecKit em `speckit-<fase>/`, a `owasp-playbook` e 11 skills de apoio. São 18 arquivos da `skill-creator`, 506 da `owasp-playbook` e 159 nas skills de apoio |
 | `.claude/` | 1 | `settings.json`, que registra o marketplace local e liga o plugin `stack-ai` |
 | `.claude-plugin/` | 1 | `marketplace.json`, o plugin local que aponta o Claude Code para `.agents/skills/`; traz `{{MARKETPLACE}}` no lugar do nome |
 | `.github/` | 1 | `copilot-instructions.md` |
@@ -107,23 +107,20 @@ O upstream traz symlinks `references -> data` dentro de `plugins/code-security-s
 
 ## As demais skills de terceiros
 
-Cinco skills de apoio sao copia de material de terceiro, e a versão instalada fica registrada aqui:
-
-| Skill | Versão instalada | Origem | Licenca |
+| Skills | Revisão | Origem | Licenças na carga |
 |---|---|---|---|
-| `caveman` | v1.9.0 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | MIT |
-| `frontend-design` | sem versionamento na origem | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Apache-2.0, em `.agents/skills/frontend-design/LICENSE.txt` deste repositorio |
-| `grill-me` | v1.2.3 | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity) | MIT |
-| `grilling` | v1.2.3 | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity) | MIT |
-| `writing-for-agents` | v1.2.3 | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity) | MIT |
+| `caveman` | `c1b12c1` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/tree/c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4/skills/caveman) | Apache-2.0 em `LICENSE.txt`, com `NOTICE` e `LICENSE-MIT` para contribuições anteriores à versão 3.0.0 |
+| `grill-me`, `grilling` e `writing-for-agents` | `f72828b` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity) | MIT em `LICENSE.txt` |
+| `frontend-design` e `skill-creator` | Snapshot local `38209b3` | [Anthropic Skills](https://github.com/anthropics/skills) | Apache-2.0 em `LICENSE.txt` |
+| `impeccable` | `skill-v4.13.2` (`179c391`) | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 em `LICENSE`, com proveniência em `UPSTREAM.md` |
 
-Para atualizar uma delas, substitua a pasta da skill inteira pela versão nova da origem, em `.agents/skills/<nome>/` e na carga, registre a versão nesta tabela, e rode os testes e uma instalacao em destino descartavel, como em qualquer alteracao da carga.
+Para atualizar uma delas, copie os arquivos da revisão de origem para `.agents/skills/<nome>/` e para a carga, junto com os avisos e as licenças aplicáveis. Registre a revisão e execute os testes e uma instalação em destino descartável.
 
 ## A documentacao em docs/stack-ai/
 
 Cinco arquivos `.md` que explicam a stack para quem vai usar: o indice, o conceito, o SpecKit, a manutencao e os prompts genericos.
 
-O conteudo e generico e nao cita projeto nenhum. Ele descreve so o que esta nesta carga: os diretórios e as 22 skills. Regra de projeto continua no `AGENTS.md`, e a regra que o agente segue ao editar uma fase continua em `.agents/references/speckit.md`, que a documentacao cita em vez de repetir.
+O conteudo e generico e nao cita projeto nenhum. Ele descreve so o que esta nesta carga: os diretórios e as 23 skills. Regra de projeto continua no `AGENTS.md`, e a regra que o agente segue ao editar uma fase continua em `.agents/references/speckit.md`, que a documentacao cita em vez de repetir.
 
 A pasta e namespaced de proposito. O destino quase sempre ja tem `docs/`, e um subdiretorio proprio nunca colide com o que ja esta la.
 
@@ -158,14 +155,14 @@ A pasta não tem fonte na raiz deste repositório, ao contrário de `docs/archit
 | `.claude/settings.local.json` | configuracao local do desenvolvedor, ja no `.gitignore` |
 | `.opencode/node_modules/`, `package.json`, `package-lock.json` | dependencias instaladas pelo npm, nunca versionadas |
 | `.agents/skills/stack-ai-init/` | ela mesma; distribuir o instalador levaria a carga junto, recursivamente |
-| `ciclo-design`, `conformidade-de-escrita-normativa`, `docx`, `escrita-em-linguagem-simples-pt-br`, `pdf`, `pptx`, `recapitulacao-resumo-ata-relato-reuniao` e `xlsx` | ficam mantidas em `.agents/skills/` na raiz do `ai-skills`; estao fora da selecao minima de apoio ao desenvolvimento e nao sao distribuidas nem instaladas pela dupla `stack-ai-init` e `stack-ai-build-project-context` |
-| `LICENSE.txt` das skills e `THIRD_PARTY_NOTICES.md` | a carga e uma instalacao da stack no destino e nao mantem as skills; origem, versão e licenca ficam no `ai-skills`, em `THIRD_PARTY_NOTICES.md` da raiz e neste arquivo. A pasta `upstream/` da `owasp-playbook` e copia literal e conserva os dela |
+| Demais skills do catálogo, incluindo `loop-de-design` e `motion-graphics` | Ficam na raiz do `ai-skills`. O inventário acima identifica as skills distribuídas pela stack. |
+| `THIRD_PARTY_NOTICES.md` da raiz deste repositório | Registra a origem e a revisão das skills no `ai-skills`. Os textos de licença e avisos aplicáveis acompanham as respectivas skills na carga. |
 | `specs/`, `.git/`, `__pycache__/` | trabalho do repositorio, nao artefato da stack |
 | Partes do OWASP Secure Agent Playbook listadas na secao "A skill owasp-playbook" | formato de ferramenta ou insumo de teste |
 
 `.agents/references/` entra na carga com o `speckit.md` e o `template-revisao-tecnica.md`. O `contrato-da-stack.md` da `stack-ai-build-project-context` declara a pasta peca obrigatoria da stack, entao ela sempre chega no destino com esses dois arquivos.
 
-A exclusao da carga impede novas copias dessas oito skills; o instalador nao apaga skills ja presentes em destinos antigos. A `stack-ai-build-project-context` enriquece a stack com evidencia do proprio destino e nao copia o catalogo do `ai-skills`.
+A exclusao da carga impede novas copias das skills fora do inventario; o instalador nao apaga skills ja presentes em destinos antigos. A `stack-ai-build-project-context` enriquece a stack com evidencia do proprio destino e nao copia o catalogo do `ai-skills`.
 
 ## Por que os nomes viram dot-
 

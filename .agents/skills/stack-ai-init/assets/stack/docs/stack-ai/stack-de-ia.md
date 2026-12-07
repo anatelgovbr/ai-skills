@@ -89,15 +89,16 @@ A tabela abaixo lista as skills que a stack instala. Parte vem de terceiros e pa
 | `dicionario-dados-db-scan-codebase-docs` | Cria, atualiza e verifica dicionários de dados e changelogs estruturais de banco de dados a partir da codebase, dos scripts de banco e da documentação |
 | `manual-creator-scan-codebase` | Cria, atualiza e verifica manuais de uso em Markdown a partir da codebase, com adaptador, personas e plano de capturas de tela |
 | `gauntlet-loop-forge` | Transforma um objetivo, plano, especificação ou prompt existente em um prompt de execução pronto para colar, com critérios de aceite verificáveis, revisão por agente que não construiu o artefato e limite finito de rodadas |
-| `caveman` | Comprime a prosa da resposta preservando termo técnico, código e mensagem de erro |
+| `caveman` | Comprime respostas e preserva código, comandos, caminhos e detalhes técnicos |
 | `grill-me` e `grilling` | Entrevistam o desenvolvedor sobre um plano ou design, em rodadas de perguntas com resposta recomendada, antes de implementar |
 | `writing-for-agents` | Orienta a escrita de documento que agente de IA lê: skill, `AGENTS.md`, `CLAUDE.md` e arquivo alcançado por ponteiro de contexto |
 | `owasp-playbook` | Revisão de segurança por procedimento OWASP: 17 plays cobrindo código, Top 10, API, segredos, dependências, infraestrutura como código, mobile, agente de IA, servidor MCP e aplicação LLM, mais o índice do ASVS para código novo |
 | `stack-ai-build-project-context` | Investiga a codebase e gera ou atualiza a base operacional para agentes: `AGENTS.md`, referências e skills do projeto |
-| `configuracao-de-testes-unitarios` | Lê a infraestrutura do projeto e entrega um plano para configurar testes unitários e cobertura, sem meta e sem executar nada |
+| `configuracao-de-testes-unitarios` | Lê a infraestrutura do projeto e entrega um plano para configurar testes unitários e cobertura, sem definir meta de cobertura nem executar a configuração |
 | `frontend-design` | Orienta o projeto ou a reformulação de interface frontend com direção visual intencional |
+| `impeccable` | Projeta, avalia e refina interfaces, com foco em experiência de uso, visual, responsividade e acessibilidade |
 
-As skills `caveman` e `grill-me` são **modos opcionais**: o agente nunca as aciona sozinho, e elas só entram se você invocar. O `caveman` comprime as respostas e o `grill-me` interroga um plano ou um pedido antes de você aprová-lo. O uso delas está em [`prompts-exemplo.md`](prompts-exemplo.md), na seção de modos auxiliares.
+Acione `/caveman` para receber respostas concisas. Use `/grill-me` para examinar um plano ou pedido antes de aprová-lo. Veja os comandos em [`prompts-exemplo.md`](prompts-exemplo.md), na seção de modos auxiliares.
 
 A `owasp-playbook` também é **opt-in**: o agente nunca a aciona sozinho. Para pedir, basta uma frase em português, sem conhecer segurança: a skill escolhe os procedimentos pelo que existe no escopo, traduz o resultado pelo guia de segurança e responde com um resumo em linguagem simples antes da tabela técnica. Os prompts estão em [`prompts-exemplo.md`](prompts-exemplo.md#revisão-de-segurança). A pasta `upstream/` dela é cópia literal do projeto de origem e não deve ser editada; o que é do projeto entra pela ponte `.agents/security/mapa-cwe-guia.md`.
 
